@@ -95,14 +95,14 @@ Pour réutiliser un fichier Lua, utilise `require` avec un chemin relatif à
 require "TimedActions/ISBaseTimedAction"
 ```
 
-## Dans ExampleMod
+## Dans FingExampleMod
 
 | Fichier | Portée | Rôle |
 |---|---|---|
-| `shared/ExampleMod_Shared.lua` | shared | table `ExampleMod`, constantes, helper Sandbox |
-| `client/ExampleMod_Client.lua` | client | menu contextuel d'inventaire, log de démarrage |
-| `client/TimedActions/ISExampleModAction.lua` | client | action temporisée |
-| `server/ExampleMod_Server.lua` | server | exemple de code serveur |
+| `shared/FingExampleMod_Shared.lua` | shared | table `FingExampleMod`, constantes, helper Sandbox |
+| `client/FingExampleMod_Client.lua` | client | menu contextuel d'inventaire, log de démarrage |
+| `client/TimedActions/ISFingExampleModAction.lua` | client | action temporisée |
+| `server/FingExampleMod_Server.lua` | server | exemple de code serveur |
 
 ## Erreurs fréquentes
 

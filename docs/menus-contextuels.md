@@ -54,7 +54,7 @@ Points importants :
   `item:getID()` dans une petite table pour n'ajouter qu'une option par objet.
 - On peut ajouter une icône avec `option.iconTexture = getTexture(...)`.
 
-Le fichier `Contents/mods/ExampleMod/42/media/lua/client/ExampleMod_Client.lua`
+Le fichier `Contents/mods/FingExampleMod/42/media/lua/client/FingExampleMod_Client.lua`
 contient la version complète : dédoublonnage, compteur stocké dans
 `item:getModData()` et icône.
 

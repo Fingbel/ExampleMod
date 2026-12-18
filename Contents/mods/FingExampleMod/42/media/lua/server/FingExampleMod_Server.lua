@@ -1,5 +1,5 @@
 --[[
-    ExampleMod_Server.lua  (portée "server")
+    FingExampleMod_Server.lua  (portée "server")
     ------------------------------------------------------------------
     Le Lua "serveur" s'exécute sur le serveur dédié (et en solo, où les
     deux côtés tournent localement). C'est là que tu décides de ce qui
@@ -15,7 +15,7 @@
 
 if isClient() then return end
 
-print(string.format("[%s] Lua serveur chargé.", ExampleMod.ID))
+print(string.format("[%s] Lua serveur chargé.", FingExampleMod.ID))
 
 --[[
     OnServerStarted se déclenche une fois quand un serveur dédié finit de
@@ -23,7 +23,7 @@ print(string.format("[%s] Lua serveur chargé.", ExampleMod.ID))
     le print ci-dessus prouve déjà que le fichier est chargé.
 ]]
 local function onServerStarted()
-    print(string.format("[%s] Serveur dédié démarré.", ExampleMod.ID))
+    print(string.format("[%s] Serveur dédié démarré.", FingExampleMod.ID))
 end
 
 Events.OnServerStarted.Add(onServerStarted)

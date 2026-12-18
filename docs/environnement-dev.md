@@ -51,7 +51,7 @@ Facultatif : pour avoir l'interface en français, installe le paquet de langue
 
 Ouvre le dossier de travail du mod, pas un fichier en particulier :
 `Fichier > Ouvrir le dossier...`, puis sélectionne
-`%USERPROFILE%\Zomboid\Workshop\ExampleMod`.
+`%USERPROFILE%\Zomboid\Workshop\FingExampleMod`.
 
 Sur Windows, `%USERPROFILE%` correspond à `C:\Users\<TonNom>` : tu peux taper
 `%USERPROFILE%` dans la barre d'adresse du dialogue pour aller directement dans ton
@@ -79,11 +79,11 @@ Quelques raccourcis utiles :
 ## 3. Comprendre les chemins relatifs et absolus
 
 Un **chemin relatif** part du dossier du projet. Par exemple :
-`Contents/mods/ExampleMod/42/media/lua/client/ExampleMod_Client.lua`.
+`Contents/mods/FingExampleMod/42/media/lua/client/FingExampleMod_Client.lua`.
 Il fonctionne sur toutes les machines.
 
 Un **chemin absolu** part de la racine du disque. Par exemple
-`C:/Users/<TonNom>/Zomboid/Workshop/ExampleMod/...` ou
+`C:/Users/<TonNom>/Zomboid/Workshop/FingExampleMod/...` ou
 `D:/Outils/Umbrella/library`. Il dépend de la machine et ne doit pas être écrit
 dans les fichiers qui accompagnent le mod.
 
@@ -160,7 +160,7 @@ Les autres champs n'ont pas besoin d'être modifiés :
 
 ## 7. Vérifier que tout fonctionne
 
-Ouvre un des fichiers Lua du mod (par exemple `ExampleMod_Client.lua` avec `Ctrl+P`).
+Ouvre un des fichiers Lua du mod (par exemple `FingExampleMod_Client.lua` avec `Ctrl+P`).
 Tu dois obtenir :
 
 - l'autocomplétion sur `item:getFullType()`, `player:getInventory()`,
@@ -177,16 +177,16 @@ Umbrella.
 ## 8. Utiliser VS Code au quotidien
 
 1. Ouvre le dossier du projet (étape 2).
-2. Ouvre un fichier avec `Ctrl+P` (par exemple `ExampleMod_Client.lua`).
+2. Ouvre un fichier avec `Ctrl+P` (par exemple `FingExampleMod_Client.lua`).
 3. Écris ton code : l'autocomplétion apparaît quand tu tapes `item:` ou `player:`.
    Survole une méthode pour voir son aide. Les erreurs de type apparaissent dans le
    panneau **Problèmes** (`Ctrl+Shift+M`).
 4. Enregistre avec `Ctrl+S`. Le jeu lit les fichiers sur le disque : un fichier non
    enregistré n'est pas pris en compte.
 5. Lance le jeu pour tester : il lit directement ta copie de travail dans
-   `%USERPROFILE%\Zomboid\Workshop\ExampleMod`.
+   `%USERPROFILE%\Zomboid\Workshop\FingExampleMod`.
 6. En cas de problème en jeu, ouvre `%USERPROFILE%\Zomboid\console.txt` et cherche
-   les lignes qui commencent par `[ExampleMod]` (ou les erreurs Lua).
+   les lignes qui commencent par `[FingExampleMod]` (ou les erreurs Lua).
 
 ## Les annotations EmmyLua
 
@@ -207,10 +207,10 @@ Les annotations sont des **commentaires** qui commencent par `---@`. Lua les ign
 Quelques exemples tirés de ce mod :
 
 ```lua
----@class ISExampleModAction : ISBaseTimedAction
+---@class ISFingExampleModAction : ISBaseTimedAction
 ---@field character IsoPlayer
 ---@field item InventoryItem
-ISExampleModAction = ISBaseTimedAction:derive("ISExampleModAction")
+ISFingExampleModAction = ISBaseTimedAction:derive("ISFingExampleModAction")
 ```
 
 ```lua
@@ -222,7 +222,7 @@ local function onFillInventoryObjectContextMenu(playerNum, context, items)
 
 ```lua
 ---@type string
-ExampleMod.ID = "ExampleMod"
+FingExampleMod.ID = "FingExampleMod"
 ```
 
 Tu peux aussi écrire `---@diagnostic disable-next-line: undefined-field` quand tu

@@ -38,7 +38,7 @@ Exemple dans `Translate/EN/ContextMenu.json` :
 
 ```json
 {
-    "ContextMenu_ExampleMod_Action": "ExampleMod: Do Example Action"
+    "ContextMenu_FingExampleMod_Action": "FingExampleMod: Do Example Action"
 }
 ```
 
@@ -46,18 +46,18 @@ Et dans `Translate/FR/ContextMenu.json` :
 
 ```json
 {
-    "ContextMenu_ExampleMod_Action": "ExampleMod : Action d'exemple"
+    "ContextMenu_FingExampleMod_Action": "FingExampleMod : Action d'exemple"
 }
 ```
 
 Dans le code, on récupère le texte avec `getText()` :
 
 ```lua
-local label = getText("ContextMenu_ExampleMod_Action")
+local label = getText("ContextMenu_FingExampleMod_Action")
 ```
 
 La clé passée à `getText()` est exactement la clé JSON
-(`ContextMenu_ExampleMod_Action`).
+(`ContextMenu_FingExampleMod_Action`).
 
 ## Noms d'objets : `ItemName.json`
 
@@ -83,9 +83,9 @@ Les clés commencent en général par le préfixe attendu par le jeu (`IGUI_`, `
 
 ```json
 {
-    "Sandbox_ExampleMod": "ExampleMod",
-    "Sandbox_ExampleMod_Enabled": "Enable ExampleMod",
-    "Sandbox_ExampleMod_Enabled_tooltip": "Turns the ExampleMod example actions on or off."
+    "Sandbox_FingExampleMod": "FingExampleMod",
+    "Sandbox_FingExampleMod_Enabled": "Enable FingExampleMod",
+    "Sandbox_FingExampleMod_Enabled_tooltip": "Turns the FingExampleMod example actions on or off."
 }
 ```
 
@@ -104,7 +104,7 @@ lien avec `sandbox-options.txt`.
   correctement.
 - Vérifie le rendu en jeu après modification.
 
-## Dans ExampleMod
+## Dans FingExampleMod
 
 | Fichier | Rôle |
 |---|---|

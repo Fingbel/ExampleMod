@@ -21,7 +21,7 @@ Rappel des champs (voir [Structure du mod](structure-du-mod.html) pour le détai
 
 ```text
 version=1
-title=ExampleMod
+title=FingExampleMod
 description=Un mod d'exemple commenté pour Project Zomboid (Build 42).
 description=
 description=Faites un clic droit sur un marteau dans votre inventaire.
@@ -35,7 +35,7 @@ La description accepte le BBCode (gras, listes, titres, etc.). Une ligne
 ## Première publication
 
 1. Dans le jeu, utilise le bouton de publication Workshop : il lit le dossier de
-   travail `%USERPROFILE%\Zomboid\Workshop\ExampleMod`.
+   travail `%USERPROFILE%\Zomboid\Workshop\FingExampleMod`.
 2. Au premier envoi, Steam crée l'élément Workshop et ajoute une ligne `id=` dans
    `workshop.txt`.
 3. **Ne supprime pas cette ligne `id=`** : sans elle, l'envoi suivant créerait un

@@ -4,35 +4,35 @@ title: Structure du mod
 
 # Structure du mod
 
-## Arborescence d'ExampleMod
+## Arborescence de FingExampleMod
 
 ```text
-ExampleMod/                          <- copie de travail locale
+FingExampleMod/                          <- copie de travail locale
   preview.png                        <- vignette Steam Workshop
   workshop.txt                       <- fiche de publication Workshop
   README.md                          <- présentation rapide du projet
   docs/                              <- documentation (hors du mod)
   Contents/
     mods/
-      ExampleMod/
+      FingExampleMod/
         42/
           mod.info
           poster.png
           media/
             sandbox-options.txt
-            ui/examplemod_icon.png
+            ui/fingexamplemod_icon.png
             lua/
-              shared/ExampleMod_Shared.lua
+              shared/FingExampleMod_Shared.lua
               shared/Translate/EN/ContextMenu.json
               shared/Translate/EN/Sandbox.json
               shared/Translate/FR/ContextMenu.json
               shared/Translate/FR/Sandbox.json
-              client/ExampleMod_Client.lua
-              client/TimedActions/ISExampleModAction.lua
-              server/ExampleMod_Server.lua
+              client/FingExampleMod_Client.lua
+              client/TimedActions/ISFingExampleModAction.lua
+              server/FingExampleMod_Server.lua
 ```
 
-Seul le dossier `Contents/mods/ExampleMod/42/` constitue le mod. Le reste
+Seul le dossier `Contents/mods/FingExampleMod/42/` constitue le mod. Le reste
 (`workshop.txt`, `preview.png`, `README.md`, `docs/`) sert à la publication ou au
 développement.
 
@@ -51,8 +51,8 @@ Le fichier `mod.info` se trouve dans `Contents/mods/<DossierMod>/42/`.
 | `url` | Page ou code source du mod (facultatif). |
 
 ```text
-name=ExampleMod
-id=ExampleMod
+name=FingExampleMod
+id=FingExampleMod
 description=Un mod d'exemple commenté pour Project Zomboid (Build 42).
 poster=poster.png
 modversion=42-1.0.0
@@ -76,7 +76,7 @@ Le fichier `workshop.txt` se trouve à la racine du dossier de travail, à côt�
 
 ```text
 version=1
-title=ExampleMod
+title=FingExampleMod
 description=Un mod d'exemple commenté pour Project Zomboid (Build 42).
 description=
 description=Faites un clic droit sur un marteau dans votre inventaire.
@@ -118,7 +118,7 @@ Les deux sont des fichiers PNG à remplacer par les tiens.
 | `media/` | à la racine du mod | dans `42/` |
 
 Dans les mods Build 42, on rencontre parfois aussi un dossier `common/` à côté de
-`42/`, destiné aux fichiers communs à plusieurs versions du jeu. ExampleMod n'en a
+`42/`, destiné aux fichiers communs à plusieurs versions du jeu. FingExampleMod n'en a
 pas besoin et n'utilise que `42/`.
 
 ## La suite

@@ -30,44 +30,44 @@ ISTimedActionQueue.add(ISMonAction:new(player, item, 90))
 
 ## Exemple complet
 
-Le fichier `Contents/mods/ExampleMod/42/media/lua/client/TimedActions/ISExampleModAction.lua` :
+Le fichier `Contents/mods/FingExampleMod/42/media/lua/client/TimedActions/ISFingExampleModAction.lua` :
 
 ```lua
 require "TimedActions/ISBaseTimedAction"
 
----@class ISExampleModAction : ISBaseTimedAction
+---@class ISFingExampleModAction : ISBaseTimedAction
 ---@field character IsoPlayer
 ---@field item InventoryItem
-ISExampleModAction = ISBaseTimedAction:derive("ISExampleModAction")
+ISFingExampleModAction = ISBaseTimedAction:derive("ISFingExampleModAction")
 
 ---L'action reste valide tant que l'objet cible est toujours porté.
 ---@return boolean
-function ISExampleModAction:isValid()
+function ISFingExampleModAction:isValid()
     return self.character:getInventory():contains(self.item)
 end
 
-function ISExampleModAction:start()
+function ISFingExampleModAction:start()
     -- C'est ici qu'on lance animations et sons.
 end
 
-function ISExampleModAction:update()
+function ISFingExampleModAction:update()
     -- La progression est disponible via self:getJobDelta(), de 0 à 1.
 end
 
-function ISExampleModAction:stop()
+function ISFingExampleModAction:stop()
     -- L'action a été annulée ou interrompue.
     ISBaseTimedAction.stop(self)
 end
 
-function ISExampleModAction:perform()
+function ISFingExampleModAction:perform()
     -- La barre est pleine : c'est ici qu'on applique l'effet réel.
     local md = self.item:getModData()
-    md.exampleModUses = (md.exampleModUses or 0) + 1
+    md.fingExampleModUses = (md.fingExampleModUses or 0) + 1
 
     print(string.format("[%s] Action effectuée sur %s. Utilisations : %d",
-        ExampleMod.ID, self.item:getFullType(), md.exampleModUses))
+        FingExampleMod.ID, self.item:getFullType(), md.fingExampleModUses))
 
-    self.character:Say("ExampleMod : action terminée !")
+    self.character:Say("FingExampleMod : action terminée !")
 
     -- TOUJOURS appeler le perform de base en dernier.
     ISBaseTimedAction.perform(self)
@@ -76,8 +76,8 @@ end
 ---@param character IsoPlayer
 ---@param item InventoryItem
 ---@param time integer durée en ticks
----@return ISExampleModAction
-function ISExampleModAction:new(character, item, time)
+---@return ISFingExampleModAction
+function ISFingExampleModAction:new(character, item, time)
     local o = ISBaseTimedAction.new(self, character)
     o.character = character
     o.item = item
@@ -116,7 +116,7 @@ Depuis une option de menu contextuel, par exemple :
 ```lua
 context:addOption("Exemple : agir", item, function()
     ISTimedActionQueue.add(
-        ISExampleModAction:new(player, item, ExampleMod.ACTION_TIME))
+        ISFingExampleModAction:new(player, item, FingExampleMod.ACTION_TIME))
 end)
 ```
 
@@ -125,6 +125,6 @@ Voir [Menus contextuels](menus-contextuels.html) pour le contexte complet.
 ## La suite
 
 - [Traductions](traductions.html)
-- [Visite guidée d'ExampleMod](visite-guidee.html)
+- [Visite guidée de FingExampleMod](visite-guidee.html)
 - [Environnement de dev](environnement-dev.html) : les annotations `---@` et
   l'autocomplétion sur `ISBaseTimedAction`.

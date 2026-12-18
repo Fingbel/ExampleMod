@@ -4,16 +4,16 @@ title: Accueil
 
 # Modding Project Zomboid
 
-Bienvenue ! Cette documentation accompagne **ExampleMod**, un mod d'exemple très commenté pour
+Bienvenue ! Cette documentation accompagne **FingExampleMod**, un mod d'exemple très commenté pour
 **Project Zomboid (Build 42)**, et rassemble des notes pour apprendre à modder le
 jeu pas à pas.
 
 Le code complet de l'exemple se trouve dans le projet, sous
-`Contents/mods/ExampleMod/42/`.
+`Contents/mods/FingExampleMod/42/`.
 
 ## Le guide
 
-Tout au long du guide, **ExampleMod** sert de fil rouge : chaque notion est
+Tout au long du guide, **FingExampleMod** sert de fil rouge : chaque notion est
 illustrée par un extrait du mod, et la visite guidée reprend le code fichier par
 fichier.
 
@@ -26,7 +26,7 @@ fichier.
 | [Actions temporisées](actions-temporisees.html) | Le schéma `ISBaseTimedAction` et la barre de progression. |
 | [Traductions](traductions.html) | `ContextMenu.json`, `Sandbox.json`, `getText()`, EN/FR. |
 | [Options Sandbox](options-sandbox.html) | `sandbox-options.txt`, `SandboxVars`, traduction. |
-| [Visite guidée d'ExampleMod](visite-guidee.html) | Le code de l'exemple fichier par fichier et son exécution. |
+| [Visite guidée de FingExampleMod](visite-guidee.html) | Le code de l'exemple fichier par fichier et son exécution. |
 | [Environnement de dev](environnement-dev.html) | VS Code, Umbrella, EmmyLua et `.emmyrc.json`. |
 | [Publier](publier.html) | Envoyer le mod sur le Workshop et gérer les versions. |
 | [Glossaire](glossaire.html) | Les termes techniques du modding. |
@@ -40,20 +40,20 @@ fichier.
    [Actions temporisées](actions-temporisees.html) pour ajouter une interaction.
 4. [Traductions](traductions.html) et [Options Sandbox](options-sandbox.html) pour
    rendre le mod agréable à utiliser.
-5. [Visite guidée d'ExampleMod](visite-guidee.html) pour assembler le tout.
+5. [Visite guidée de FingExampleMod](visite-guidee.html) pour assembler le tout.
 6. [Environnement de développement](environnement-dev.html) pour coder avec
    l'autocomplétion, puis [Publier](publier.html).
 
-## Ce que fait ExampleMod
+## Ce que fait FingExampleMod
 
 Une fois le mod activé, fais un clic droit sur un **marteau** (Hammer) dans ton
 inventaire :
 
-- `ExampleMod: Do Example Action (0)` apparaît dans le menu ;
+- `FingExampleMod: Do Example Action (0)` apparaît dans le menu ;
 - un clic lance une barre de progression d'environ 3 secondes (une *TimedAction*) ;
 - quand la barre est pleine, le libellé passe à `(1)` et le personnage dit
-  « ExampleMod : action terminée ! » ;
-- `console.txt` reçoit des lignes `[ExampleMod]` qui confirment l'exécution.
+  « FingExampleMod : action terminée ! » ;
+- `console.txt` reçoit des lignes `[FingExampleMod]` qui confirment l'exécution.
 
 Aucune autre partie du jeu n'est modifiée : le mod peut être activé sur n'importe
 quelle sauvegarde sans risque.

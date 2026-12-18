@@ -1,12 +1,12 @@
 ---
-title: Visite guidée d'ExampleMod
+title: Visite guidée de FingExampleMod
 ---
 
-# Visite guidée d'ExampleMod
+# Visite guidée de FingExampleMod
 
 Cette page parcourt le mod d'exemple fichier par fichier et montre comment les
 briques présentées dans le guide s'assemblent à l'exécution. Garde le dossier
-`Contents/mods/ExampleMod/42/` ouvert à côté pour suivre.
+`Contents/mods/FingExampleMod/42/` ouvert à côté pour suivre.
 
 ## Le parcours d'un clic
 
@@ -14,18 +14,18 @@ briques présentées dans le guide s'assemblent à l'exécution. Garde le dossie
 2. `Events.OnFillInventoryObjectContextMenu` appelle
    `onFillInventoryObjectContextMenu`.
 3. Le code vérifie que l'objet est bien un `InventoryItem` de type `Base.Hammer`.
-4. Il ajoute l'option « ExampleMod: Do Example Action (N) » au menu.
-5. Au clic, l'option ajoute `ISExampleModAction` à la file d'actions.
-6. La barre de progression se remplit pendant `ExampleMod.ACTION_TIME` ticks.
-7. `perform()` incrémente `exampleModUses` dans `item:getModData()`, affiche un
+4. Il ajoute l'option « FingExampleMod: Do Example Action (N) » au menu.
+5. Au clic, l'option ajoute `ISFingExampleModAction` à la file d'actions.
+6. La barre de progression se remplit pendant `FingExampleMod.ACTION_TIME` ticks.
+7. `perform()` incrémente `fingExampleModUses` dans `item:getModData()`, affiche un
    message et écrit dans `console.txt`.
 8. Le menu suivant affiche le nouveau compteur `(N+1)`.
 
 ## `mod.info`
 
 ```text
-name=ExampleMod
-id=ExampleMod
+name=FingExampleMod
+id=FingExampleMod
 description=Un mod d'exemple très commenté pour Project Zomboid (Build 42)...
 poster=poster.png
 modversion=42-1.0.0
@@ -39,21 +39,21 @@ url=
 
 Voir [Structure du mod](structure-du-mod.html) pour tous les champs.
 
-## `media/lua/shared/ExampleMod_Shared.lua`
+## `media/lua/shared/FingExampleMod_Shared.lua`
 
 Ce fichier est chargé en premier, côté client et serveur. Il rassemble les
 constantes et un petit helper partagé :
 
 ```lua
-ExampleMod = ExampleMod or {}
+FingExampleMod = FingExampleMod or {}
 
-ExampleMod.ID = "ExampleMod"
-ExampleMod.TARGET_ITEM = "Base.Hammer"
-ExampleMod.ACTION_TIME = 90
-ExampleMod.ICON = "media/ui/examplemod_icon.png"
+FingExampleMod.ID = "FingExampleMod"
+FingExampleMod.TARGET_ITEM = "Base.Hammer"
+FingExampleMod.ACTION_TIME = 90
+FingExampleMod.ICON = "media/ui/fingexamplemod_icon.png"
 
-function ExampleMod.isEnabled()
-    local sv = SandboxVars and SandboxVars.ExampleMod
+function FingExampleMod.isEnabled()
+    local sv = SandboxVars and SandboxVars.FingExampleMod
     if sv and sv.Enabled ~= nil then
         return sv.Enabled == true
     end
@@ -65,7 +65,7 @@ Tout le reste du mod lit ces valeurs : changer `TARGET_ITEM` ou `ACTION_TIME` ic
 suffit à modifier le comportement de l'exemple. `isEnabled()` lit l'option Sandbox
 (voir [Options Sandbox](options-sandbox.html)).
 
-## `media/lua/client/ExampleMod_Client.lua`
+## `media/lua/client/FingExampleMod_Client.lua`
 
 Le fichier commence par le test de portée :
 
@@ -78,16 +78,16 @@ d'inventaire. Le cœur de l'exemple est la création de l'option :
 
 ```lua
 local md = item:getModData()
-local uses = md.exampleModUses or 0
+local uses = md.fingExampleModUses or 0
 
-local label = getText("ContextMenu_ExampleMod_Action") .. " (" .. uses .. ")"
+local label = getText("ContextMenu_FingExampleMod_Action") .. " (" .. uses .. ")"
 
 local option = context:addOption(label, item, function()
     ISTimedActionQueue.add(
-        ISExampleModAction:new(player, item, ExampleMod.ACTION_TIME))
+        ISFingExampleModAction:new(player, item, FingExampleMod.ACTION_TIME))
 end)
 
-local tex = getTexture(ExampleMod.ICON)
+local tex = getTexture(FingExampleMod.ICON)
 if tex then
     option.iconTexture = tex
 end
@@ -103,12 +103,12 @@ Le fichier contient aussi un dédoublonnage par `item:getID()` et un
 
 Voir [Menus contextuels](menus-contextuels.html) pour l'événement complet.
 
-## `media/lua/client/TimedActions/ISExampleModAction.lua`
+## `media/lua/client/TimedActions/ISFingExampleModAction.lua`
 
 L'action hérite de `ISBaseTimedAction`. Le constructeur fixe la durée :
 
 ```lua
-function ISExampleModAction:new(character, item, time)
+function ISFingExampleModAction:new(character, item, time)
     local o = ISBaseTimedAction.new(self, character)
     o.character = character
     o.item = item
@@ -124,14 +124,14 @@ end
 Et `perform()` applique l'effet quand la barre est pleine :
 
 ```lua
-function ISExampleModAction:perform()
+function ISFingExampleModAction:perform()
     local md = self.item:getModData()
-    md.exampleModUses = (md.exampleModUses or 0) + 1
+    md.fingExampleModUses = (md.fingExampleModUses or 0) + 1
 
     print(string.format("[%s] Action effectuée sur %s. Utilisations : %d",
-        ExampleMod.ID, self.item:getFullType(), md.exampleModUses))
+        FingExampleMod.ID, self.item:getFullType(), md.fingExampleModUses))
 
-    self.character:Say("ExampleMod : action terminée !")
+    self.character:Say("FingExampleMod : action terminée !")
 
     ISBaseTimedAction.perform(self)
 end
@@ -141,17 +141,17 @@ end
 
 Voir [Actions temporisées](actions-temporisees.html) pour le fichier complet.
 
-## `media/lua/server/ExampleMod_Server.lua`
+## `media/lua/server/FingExampleMod_Server.lua`
 
 Le fichier serveur est volontairement simple :
 
 ```lua
 if isClient() then return end
 
-print(string.format("[%s] Lua serveur chargé.", ExampleMod.ID))
+print(string.format("[%s] Lua serveur chargé.", FingExampleMod.ID))
 
 local function onServerStarted()
-    print(string.format("[%s] Serveur dédié démarré.", ExampleMod.ID))
+    print(string.format("[%s] Serveur dédié démarré.", FingExampleMod.ID))
 end
 
 Events.OnServerStarted.Add(onServerStarted)
@@ -165,11 +165,11 @@ solo comme celle de l'exemple n'a pas besoin de code serveur.
 L'option Sandbox est déclarée dans `media/sandbox-options.txt` :
 
 ```text
-option ExampleMod.Enabled {
+option FingExampleMod.Enabled {
     type = boolean,
     default = true,
-    page = ExampleMod,
-    translation = ExampleMod_Enabled,
+    page = FingExampleMod,
+    translation = FingExampleMod_Enabled,
 }
 ```
 
@@ -178,9 +178,9 @@ Son texte est traduit dans `Translate/EN/Sandbox.json` et
 
 ```json
 {
-    "Sandbox_ExampleMod": "ExampleMod",
-    "Sandbox_ExampleMod_Enabled": "Activer ExampleMod",
-    "Sandbox_ExampleMod_Enabled_tooltip": "Active ou désactive les actions d'exemple d'ExampleMod."
+    "Sandbox_FingExampleMod": "FingExampleMod",
+    "Sandbox_FingExampleMod_Enabled": "Activer FingExampleMod",
+    "Sandbox_FingExampleMod_Enabled_tooltip": "Active ou désactive les actions d'exemple de FingExampleMod."
 }
 ```
 
@@ -189,7 +189,7 @@ Et le libellé du menu est dans `Translate/EN/ContextMenu.json` et
 
 ```json
 {
-    "ContextMenu_ExampleMod_Action": "ExampleMod : Action d'exemple"
+    "ContextMenu_FingExampleMod_Action": "FingExampleMod : Action d'exemple"
 }
 ```
 
@@ -197,9 +197,9 @@ Et le libellé du menu est dans `Translate/EN/ContextMenu.json` et
 
 Quelques exercices pour t'approprier le code :
 
-1. Change `ExampleMod.TARGET_ITEM` pour cibler un autre objet (par exemple
+1. Change `FingExampleMod.TARGET_ITEM` pour cibler un autre objet (par exemple
    `Base.Screwdriver`).
-2. Change `ExampleMod.ACTION_TIME` pour raccourcir ou allonger la barre.
+2. Change `FingExampleMod.ACTION_TIME` pour raccourcir ou allonger la barre.
 3. Ajoute dans `perform()` un son ou une animation (voir
    [Actions temporisées](actions-temporisees.html)).
 4. Ajoute une deuxième option dans le menu, par exemple pour afficher le compteur

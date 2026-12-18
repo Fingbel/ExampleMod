@@ -53,7 +53,7 @@ title: Glossaire
 ## Chemins et fichiers
 
 - **Chemin relatif** : part du dossier du projet
-  (`Contents/mods/ExampleMod/...`). Fonctionne sur toutes les machines.
+  (`Contents/mods/FingExampleMod/...`). Fonctionne sur toutes les machines.
 - **Chemin absolu** : part de la racine du disque (`C:/...`, `D:/...`). Dépend de
   la machine ; à réserver à `.emmyrc.json`.
 - **`%USERPROFILE%`** : variable Windows qui correspond au dossier utilisateur

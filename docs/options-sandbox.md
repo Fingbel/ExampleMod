@@ -10,16 +10,16 @@ d'une partie (dans la catégorie de ton mod). Elles se déclarent dans
 
 ## Déclarer une option
 
-Fichier `Contents/mods/ExampleMod/42/media/sandbox-options.txt` :
+Fichier `Contents/mods/FingExampleMod/42/media/sandbox-options.txt` :
 
 ```text
 VERSION = 1,
 
-option ExampleMod.Enabled {
+option FingExampleMod.Enabled {
     type = boolean,
     default = true,
-    page = ExampleMod,
-    translation = ExampleMod_Enabled,
+    page = FingExampleMod,
+    translation = FingExampleMod_Enabled,
 }
 ```
 
@@ -45,7 +45,7 @@ option MonMod.Chance {
 ## Lire la valeur dans le code
 
 ```lua
-local sv = SandboxVars and SandboxVars.ExampleMod
+local sv = SandboxVars and SandboxVars.FingExampleMod
 if sv and sv.Enabled ~= nil then
     return sv.Enabled == true
 end
@@ -54,7 +54,7 @@ return true
 
 Le test `SandboxVars and ...` évite une erreur si la table n'est pas encore
 disponible (par exemple sur le menu principal). C'est la fonction
-`ExampleMod.isEnabled()` de `ExampleMod_Shared.lua`.
+`FingExampleMod.isEnabled()` de `FingExampleMod_Shared.lua`.
 
 ## Traduire l'option
 
@@ -62,9 +62,9 @@ Dans `media/lua/shared/Translate/EN/Sandbox.json` :
 
 ```json
 {
-    "Sandbox_ExampleMod": "ExampleMod",
-    "Sandbox_ExampleMod_Enabled": "Enable ExampleMod",
-    "Sandbox_ExampleMod_Enabled_tooltip": "Turns the ExampleMod example actions on or off."
+    "Sandbox_FingExampleMod": "FingExampleMod",
+    "Sandbox_FingExampleMod_Enabled": "Enable FingExampleMod",
+    "Sandbox_FingExampleMod_Enabled_tooltip": "Turns the FingExampleMod example actions on or off."
 }
 ```
 
@@ -76,9 +76,9 @@ Et dans `Translate/FR/Sandbox.json` :
 
 ```json
 {
-    "Sandbox_ExampleMod": "ExampleMod",
-    "Sandbox_ExampleMod_Enabled": "Activer ExampleMod",
-    "Sandbox_ExampleMod_Enabled_tooltip": "Active ou désactive les actions d'exemple d'ExampleMod."
+    "Sandbox_FingExampleMod": "FingExampleMod",
+    "Sandbox_FingExampleMod_Enabled": "Activer FingExampleMod",
+    "Sandbox_FingExampleMod_Enabled_tooltip": "Active ou désactive les actions d'exemple de FingExampleMod."
 }
 ```
 

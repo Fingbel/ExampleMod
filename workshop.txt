@@ -1,8 +1,8 @@
 version=1
-title=ExampleMod
+title=FingExampleMod
 description=Un mod d'exemple très commenté pour Project Zomboid (Build 42), conçu pour aider les nouveaux moddeurs à apprendre.
 description=
-description=Faites un clic droit sur un marteau dans votre inventaire puis choisissez l'option ExampleMod.
+description=Faites un clic droit sur un marteau dans votre inventaire puis choisissez l'option FingExampleMod.
 description=
 description=Chaque fichier de ce mod est commenté pour expliquer ce qu'il fait et pourquoi. Commencez par README.md.
 tags=Build 42

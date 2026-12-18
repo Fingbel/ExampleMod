@@ -100,7 +100,7 @@ client de s'exécuter sur un serveur dédié (voir [Portées Lua](portees-lua.ht
 | `mod.info` | à la racine du mod | dans `42/` |
 | `media/` | à la racine du mod | dans `42/` |
 
-Ce guide et ExampleMod ciblent le **Build 42**.
+Ce guide et FingExampleMod ciblent le **Build 42**.
 
 ## La suite
 

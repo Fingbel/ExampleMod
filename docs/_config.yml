@@ -1,6 +1,6 @@
 title: "Modding Project Zomboid"
 tagline: "Guide et exemple de mod pour Project Zomboid (Build 42)"
-description: "Apprendre à modder Project Zomboid (Build 42) avec ExampleMod : structure d'un mod, Lua, menus contextuels, actions temporisées, traductions, options Sandbox, VS Code, Umbrella et EmmyLua."
+description: "Apprendre à modder Project Zomboid (Build 42) avec FingExampleMod : structure d'un mod, Lua, menus contextuels, actions temporisées, traductions, options Sandbox, VS Code, Umbrella et EmmyLua."
 lang: fr
 markdown: kramdown
 
@@ -35,7 +35,7 @@ nav:
   - title: "Options Sandbox"
     url: "options-sandbox.html"
     section: "Guide"
-  - title: "Visite guidée d'ExampleMod"
+  - title: "Visite guidée de FingExampleMod"
     url: "visite-guidee.html"
     section: "Le mod d'exemple"
   - title: "Environnement de développement"

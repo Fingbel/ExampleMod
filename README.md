@@ -1,4 +1,4 @@
-# ExampleMod
+# FingExampleMod
 
 Un petit mod Project Zomboid (Build 42), très commenté, conçu pour être lu et
 réutilisé. Copie-le, renomme-le et adapte-le pour créer ton propre mod.
@@ -8,11 +8,11 @@ réutilisé. Copie-le, renomme-le et adapte-le pour créer ton propre mod.
 Une fois le mod activé, fais un clic droit sur un **marteau** (Hammer) dans ton
 inventaire :
 
-- `ExampleMod: Do Example Action (0)` ;
+- `FingExampleMod: Do Example Action (0)` ;
 - un clic lance une barre de progression d'environ 3 secondes (une *TimedAction*) ;
 - quand la barre est pleine, le libellé passe à `(1)` et le personnage dit
-  « ExampleMod : action terminée ! » ;
-- `console.txt` reçoit des lignes `[ExampleMod]`.
+  « FingExampleMod : action terminée ! » ;
+- `console.txt` reçoit des lignes `[FingExampleMod]`.
 
 Aucune autre partie du jeu n'est modifiée : le mod peut être activé sur n'importe
 quelle sauvegarde sans risque.
@@ -29,7 +29,7 @@ La documentation complète se trouve dans le dossier `docs/` :
 - [Actions temporisées](docs/actions-temporisees.md)
 - [Traductions](docs/traductions.md)
 - [Options Sandbox](docs/options-sandbox.md)
-- [Visite guidée d'ExampleMod](docs/visite-guidee.md)
+- [Visite guidée de FingExampleMod](docs/visite-guidee.md)
 - [Environnement de développement (VS Code, Umbrella, EmmyLua)](docs/environnement-dev.md)
 - [Publier](docs/publier.md)
 - [Glossaire](docs/glossaire.md)
@@ -37,12 +37,12 @@ La documentation complète se trouve dans le dossier `docs/` :
 ## Démarrage rapide
 
 ```text
-ExampleMod/                          <- copie de travail locale (%USERPROFILE%\Zomboid\Workshop\ExampleMod)
+FingExampleMod/                          <- copie de travail locale (%USERPROFILE%\Zomboid\Workshop\FingExampleMod)
   workshop.txt                       <- fiche de publication Workshop
   preview.png                        <- vignette Steam Workshop
   docs/                              <- documentation
   Contents/
-    mods/ExampleMod/42/              <- le mod
+    mods/FingExampleMod/42/              <- le mod
       mod.info
       media/
         lua/shared/                  <- Lua chargé côté client ET serveur
@@ -52,10 +52,10 @@ ExampleMod/                          <- copie de travail locale (%USERPROFILE%\Z
         ui/                          <- images d'interface
 ```
 
-- **Tester :** le jeu lit directement la copie de travail ; active **ExampleMod**
+- **Tester :** le jeu lit directement la copie de travail ; active **FingExampleMod**
   dans le menu Mods et démarre une partie. Les logs sont dans
   `%USERPROFILE%\Zomboid\console.txt`.
-- **Personnaliser :** renomme le dossier de travail, `Contents/mods/ExampleMod`,
-  `id` et `name` dans `mod.info`, puis adapte `ExampleMod.TARGET_ITEM` dans
-  `ExampleMod_Shared.lua`.
+- **Personnaliser :** renomme le dossier de travail, `Contents/mods/FingExampleMod`,
+  `id` et `name` dans `mod.info`, puis adapte `FingExampleMod.TARGET_ITEM` dans
+  `FingExampleMod_Shared.lua`.
 - **Publier :** voir [docs/publier.md](docs/publier.md).
