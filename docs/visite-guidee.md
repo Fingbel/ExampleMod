@@ -8,7 +8,8 @@ title: Visite guidée de FingExampleMod
 
 Cette page parcourt le mod d'exemple fichier par fichier et montre comment les
 briques présentées dans le guide s'assemblent à l'exécution. Garde le dossier
-`Contents/mods/FingExampleMod/42/` ouvert à côté pour suivre.
+`Contents/mods/FingExampleMod/42/` ouvert à côté pour suivre. Pour installer la
+version publiée du mod, voir [Premiers pas](premiers-pas.md).
 
 ## Le parcours d'un clic
 

@@ -12,6 +12,10 @@ approfondir les notions courantes du modding.
 Tout au long du guide, **FingExampleMod** sert de fil rouge. Son code se trouve
 dans `Contents/mods/FingExampleMod/42/` : ouvre-le à côté du guide et compare.
 
+Pour essayer tout de suite le mod d'exemple, télécharge la dernière version dans
+les [Releases](https://github.com/Fingbel/ExampleMod/releases) et installe-la comme
+expliqué dans [Premiers pas](premiers-pas.md).
+
 ## 1. Créer un mod
 
 - [Environnement de développement](environnement-dev.md) : installer VS Code, Umbrella et EmmyLua.

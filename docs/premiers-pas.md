@@ -24,6 +24,23 @@ Pendant le développement, tu travailles directement dans :
 Le jeu lit ce dossier localement : pas besoin de copier le mod ailleurs. Les
 joueurs, eux, récupèrent le mod via le Steam Workshop une fois publié.
 
+## Télécharger et installer FingExampleMod
+
+Pour essayer le mod d'exemple sans rien coder, télécharge la dernière version
+publiée dans les [Releases](https://github.com/Fingbel/ExampleMod/releases) :
+
+1. Sur la page Releases, télécharge le fichier `FingExampleMod-<version>.zip`.
+2. Décompresse l'archive dans `%USERPROFILE%\Zomboid\Workshop` (par exemple
+   `C:\Users\<TonNom>\Zomboid\Workshop`). Tu dois obtenir un dossier
+   `FingExampleMod` contenant `Contents\mods\FingExampleMod\42\`, `workshop.txt`
+   et `preview.png`.
+3. Lance Project Zomboid, va dans **Mods**, active **FingExampleMod** puis démarre
+   une partie.
+
+L'archive contient le mod seul, sans la documentation. Le code source complet et le
+guide restent disponibles en ligne :
+[fingbel.github.io/ExampleMod](https://fingbel.github.io/ExampleMod/).
+
 ## Arborescence minimale (Build 42)
 
 Pour le Build 42, le jeu cherche le contenu du mod dans un sous-dossier de version
