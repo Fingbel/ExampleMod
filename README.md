@@ -19,7 +19,7 @@ quelle sauvegarde sans risque.
 
 ## Documentation
 
-La documentation complète se trouve dans le dossier `docs/` (site GitHub Pages) :
+La documentation complète se trouve dans le dossier `docs/` :
 
 - [Accueil](docs/index.md)
 - [Premiers pas](docs/premiers-pas.md)
@@ -33,23 +33,13 @@ La documentation complète se trouve dans le dossier `docs/` (site GitHub Pages)
 - [Publier](docs/publier.md)
 - [Glossaire](docs/glossaire.md)
 
-### Site GitHub Pages
-
-Le dossier `docs/` peut être publié tel quel avec GitHub Pages :
-
-1. **Settings → Pages**
-2. **Deploy from a branch**
-3. branche `main`, dossier `/docs`
-
-Le site est alors servi à `https://<utilisateur>.github.io/<depot>/`.
-
 ## Démarrage rapide
 
 ```text
 ExampleMod/                          <- copie de travail locale (%USERPROFILE%\Zomboid\Workshop\ExampleMod)
   workshop.txt                       <- fiche de publication Workshop
   preview.png                        <- vignette Steam Workshop
-  docs/                              <- documentation (site GitHub Pages)
+  docs/                              <- documentation
   Contents/
     mods/ExampleMod/42/              <- le mod
       mod.info

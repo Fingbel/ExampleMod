@@ -10,8 +10,8 @@ title: Structure du mod
 ExampleMod/                          <- copie de travail locale
   preview.png                        <- vignette Steam Workshop
   workshop.txt                       <- fiche de publication Workshop
-  README.md                          <- présentation rapide du dépôt
-  docs/                              <- ce site (hors du mod)
+  README.md                          <- présentation rapide du projet
+  docs/                              <- documentation (hors du mod)
   Contents/
     mods/
       ExampleMod/
@@ -46,7 +46,7 @@ Le fichier `mod.info` se trouve dans `Contents/mods/<DossierMod>/42/`.
 | `poster` | Image de la liste des mods, relative au dossier du mod (`42/`). |
 | `modversion` | Version du mod, par convention `<build>-<semver>` (ex. `42-1.0.0`). |
 | `versionMin` | Version minimale du jeu (ex. `42.0.0`). |
-| `url` | Page ou dépôt du mod (facultatif). |
+| `url` | Page ou code source du mod (facultatif). |
 
 ```text
 name=ExampleMod

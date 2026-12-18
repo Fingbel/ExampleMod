@@ -4,11 +4,11 @@ title: Accueil
 
 # Modding Project Zomboid
 
-Bienvenue ! Ce site accompagne **ExampleMod**, un mod d'exemple très commenté pour
+Bienvenue ! Cette documentation accompagne **ExampleMod**, un mod d'exemple très commenté pour
 **Project Zomboid (Build 42)**, et rassemble des notes pour apprendre à modder le
 jeu pas à pas.
 
-Le code complet de l'exemple se trouve dans le dépôt, sous
+Le code complet de l'exemple se trouve dans le projet, sous
 `Contents/mods/ExampleMod/42/`.
 
 ## Le guide

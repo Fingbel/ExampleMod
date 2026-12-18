@@ -63,17 +63,6 @@ version précédente.
 - Documente les changements importants dans la description ou dans un fichier
   prévu à cet effet.
 
-## Et le site de documentation ?
-
-Le dossier `docs/` contient ce site (GitHub Pages) et n'est pas nécessaire au
-fonctionnement du mod. Pour l'activer sur GitHub :
-
-1. Ouvre les paramètres du dépôt : **Settings → Pages**.
-2. Choisis **Deploy from a branch**.
-3. Sélectionne la branche `main` et le dossier `/docs`, puis enregistre.
-
-Le site sera publié à l'adresse `https://<utilisateur>.github.io/<depot>/`.
-
 ## La suite
 
 - [Glossaire](glossaire.html)
