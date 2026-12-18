@@ -4,7 +4,7 @@ title: Premiers pas
 
 # Premiers pas
 
-*Étape 1 — Objectif : créer un mod minimal et vérifier que le jeu le charge.*
+*Objectif : créer un mod minimal et vérifier que le jeu le charge.*
 
 ## Qu'est-ce qu'un mod ?
 

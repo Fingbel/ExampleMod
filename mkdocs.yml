@@ -55,19 +55,19 @@ plugins:
 
 nav:
   - Accueil: index.md
-  - Démarrer:
+  - Créer un mod:
+      - Environnement de développement: environnement-dev.md
       - Premiers pas: premiers-pas.md
       - Structure du mod: structure-du-mod.md
-  - Construire le mod:
+      - Publier: publier.md
+  - Analyser FingExampleMod:
+      - Visite guidée de FingExampleMod: visite-guidee.md
+  - Notions courantes:
       - Portées Lua: portees-lua.md
+      - Événements: evenements.md
       - Menus contextuels: menus-contextuels.md
       - Actions temporisées: actions-temporisees.md
       - Traductions: traductions.md
       - Options Sandbox: options-sandbox.md
       - Réseau (multijoueur): reseau.md
-  - Le mod d'exemple:
-      - Visite guidée de FingExampleMod: visite-guidee.md
-  - Outils et publication:
-      - Environnement de développement: environnement-dev.md
-      - Publier: publier.md
   - Glossaire: glossaire.md

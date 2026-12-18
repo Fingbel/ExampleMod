@@ -4,7 +4,7 @@ title: Publier
 
 # Publier
 
-*Étape 11 — Objectif : envoyer le mod sur le Steam Workshop et gérer ses mises à jour.*
+*Objectif : envoyer le mod sur le Steam Workshop et gérer ses mises à jour.*
 
 ## Avant de publier
 

@@ -4,7 +4,7 @@ title: Options Sandbox
 
 # Options Sandbox
 
-*Étape 7 — Objectif : rendre une option du mod configurable par les joueurs.*
+*Objectif : rendre une option du mod configurable par les joueurs.*
 
 Les options Sandbox sont les réglages que les joueurs choisissent à la création
 d'une partie (dans la catégorie de ton mod). Elles se déclarent dans

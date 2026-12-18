@@ -4,7 +4,7 @@ title: Visite guidée de FingExampleMod
 
 # Visite guidée de FingExampleMod
 
-*Étape 9 — Objectif : relire le code complet de FingExampleMod et voir comment les pièces s'assemblent.*
+*Objectif : relire le code complet de FingExampleMod et voir comment les pièces s'assemblent.*
 
 Cette page parcourt le mod d'exemple fichier par fichier et montre comment les
 briques présentées dans le guide s'assemblent à l'exécution. Garde le dossier

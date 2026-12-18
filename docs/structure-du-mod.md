@@ -4,7 +4,7 @@ title: Structure du mod
 
 # Structure du mod
 
-*Étape 2 — Objectif : comprendre le rôle de chaque fichier et dossier du mod.*
+*Objectif : comprendre le rôle de chaque fichier et dossier du mod.*
 
 ## Arborescence de FingExampleMod
 

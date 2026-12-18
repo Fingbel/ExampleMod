@@ -4,7 +4,7 @@ title: Environnement de développement
 
 # Environnement de développement
 
-*Étape 10 — Objectif : installer VS Code, Umbrella et EmmyLua pour coder avec autocomplétion.*
+*Objectif : installer VS Code, Umbrella et EmmyLua pour coder avec autocomplétion.*
 
 Cette page explique pas à pas comment installer et configurer les outils pour
 écrire du code de mod dans de bonnes conditions : VS Code, l'extension EmmyLua et

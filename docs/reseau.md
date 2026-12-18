@@ -4,7 +4,7 @@ title: Réseau (multijoueur)
 
 # Réseau (multijoueur)
 
-*Étape 8 — Objectif : faire communiquer client et serveur et synchroniser les données modifiées.*
+*Objectif : faire communiquer client et serveur et synchroniser les données modifiées.*
 
 Le réseau (*networking*) gère les interactions client/serveur : échange de données et
 de commandes pour que les deux côtés restent synchronisés. Cette page explique

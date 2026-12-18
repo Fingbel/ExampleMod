@@ -4,7 +4,7 @@ title: Traductions
 
 # Traductions
 
-*Étape 6 — Objectif : afficher les textes du mod en anglais et en français avec des fichiers JSON.*
+*Objectif : afficher les textes du mod en anglais et en français avec des fichiers JSON.*
 
 Les traductions se trouvent dans :
 

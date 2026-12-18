@@ -4,7 +4,7 @@ title: Actions temporisées
 
 # Actions temporisées
 
-*Étape 5 — Objectif : lancer une action avec barre de progression et gérer son annulation.*
+*Objectif : lancer une action avec barre de progression et gérer son annulation.*
 
 Une *TimedAction* fournit la barre de progression et le comportement « s'annule si
 le joueur bouge ou change d'action » sans avoir à le coder. Dans Project Zomboid,

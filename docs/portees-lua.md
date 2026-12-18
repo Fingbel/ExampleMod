@@ -4,16 +4,16 @@ title: Portées Lua
 
 # Portées Lua
 
-*Étape 3 — Objectif : savoir où placer son code selon qu'il tourne côté client, serveur ou les deux.*
+*Objectif : savoir où placer son code selon qu'il tourne côté client, serveur ou les deux.*
 
 ## Le jeu charge tout automatiquement
 
 Tous les fichiers `.lua` placés sous `media/lua/` sont chargés automatiquement,
 selon leur dossier : il n'y a pas de liste à tenir. En revanche, l'ordre exact entre
-fichiers n'est pas
-garanti : ne compte pas sur un fichier pour définir une globale avant un autre.
-Range tes données dans une table dédiée et branche ton code sur des événements
-(`Events.OnGameStart`, etc.) plutôt que sur l'ordre de chargement.
+fichiers n'est pas garanti : ne compte pas sur un fichier pour définir une globale
+avant un autre. Range tes données dans une table dédiée et branche ton code sur des
+[événements](evenements.md) (`Events.OnGameStart`, etc.) plutôt que sur l'ordre de
+chargement.
 
 ## Les trois portées
 
@@ -77,30 +77,6 @@ end
 
 Pour vérifier si un joueur est admin : `isAdmin()` côté client et
 `IsoPlayer.getAccessLevel()` côté serveur (voir [Réseau (multijoueur)](reseau.md)).
-
-## Le code utile passe par les événements
-
-Les fichiers Lua sont surtout là pour **enregistrer** des fonctions. Le jeu les
-appelle quand un événement survient :
-
-```lua
-Events.OnGameStart.Add(function()
-    print("[MonMod] Partie démarrée")
-end)
-```
-
-Quelques événements courants :
-
-| Événement | Quand |
-|---|---|
-| `Events.OnGameStart` | la partie est prête (le joueur existe) |
-| `Events.OnFillInventoryObjectContextMenu` | clic droit sur un objet de l'inventaire |
-| `Events.OnFillWorldObjectContextMenu` | clic droit sur un objet du monde |
-| `Events.OnPlayerUpdate` | à chaque frame (garde le code léger) |
-| `Events.OnKeyPressed` | touche pressée |
-
-La liste complète est décrite dans Umbrella, que ton éditeur peut afficher (voir
-[Environnement de dev](environnement-dev.md)).
 
 ## Éviter de polluer les globales
 

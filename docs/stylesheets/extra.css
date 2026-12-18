@@ -127,7 +127,7 @@
   font-weight: 700;
 }
 
-/* Ligne d'objectif en tête d'étape */
+/* Ligne d'objectif en tête de page */
 
 .md-typeset h1 + p:has(> em:only-child) {
   margin: 0 0 1.7rem;
