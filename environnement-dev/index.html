@@ -1,0 +1,1480 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guide pas à pas pour créer un mod Project Zomboid (Build 42), avec FingExampleMod comme fil rouge.">
+      
+      
+      
+        <link rel="canonical" href="https://fingbel.github.io/ExampleMod/environnement-dev/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../premiers-pas/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Environnement de développement - Modding Project Zomboid</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#environnement-de-developpement" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="Modding Project Zomboid" class="md-header__button md-logo" aria-label="Modding Project Zomboid" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Modding Project Zomboid
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Environnement de développement
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Passer en mode sombre"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer en mode sombre" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Passer en mode clair"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer en mode clair" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Partager" aria-label="Partager" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Modding Project Zomboid" class="md-nav__button md-logo" aria-label="Modding Project Zomboid" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Modding Project Zomboid
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Créer un mod
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Créer un mod
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement de développement
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environnement de développement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#les-outils-et-leur-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les outils et leur rôle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-installer-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Installer VS Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ouvrir-le-dossier-du-mod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Ouvrir le dossier du mod
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-comprendre-les-chemins-relatifs-et-absolus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Comprendre les chemins relatifs et absolus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-telecharger-umbrella" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Télécharger Umbrella
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-installer-lextension-emmylua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Installer l'extension EmmyLua
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-configurer-emmyrcjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Configurer .emmyrc.json
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-verifier-que-tout-fonctionne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Vérifier que tout fonctionne
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-utiliser-vs-code-au-quotidien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Utiliser VS Code au quotidien
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-annotations-emmylua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les annotations EmmyLua
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../premiers-pas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Premiers pas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../structure-du-mod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structure du mod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../publier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publier
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyser FingExampleMod
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analyser FingExampleMod
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visite-guidee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visite guidée de FingExampleMod
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notions courantes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Notions courantes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../portees-lua/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portées Lua
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evenements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Événements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../menus-contextuels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menus contextuels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actions-temporisees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions temporisées
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traductions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traductions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../options-sandbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options Sandbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reseau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseau (multijoueur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossaire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#les-outils-et-leur-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les outils et leur rôle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-installer-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Installer VS Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ouvrir-le-dossier-du-mod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Ouvrir le dossier du mod
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-comprendre-les-chemins-relatifs-et-absolus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Comprendre les chemins relatifs et absolus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-telecharger-umbrella" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Télécharger Umbrella
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-installer-lextension-emmylua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Installer l'extension EmmyLua
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-configurer-emmyrcjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Configurer .emmyrc.json
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-verifier-que-tout-fonctionne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Vérifier que tout fonctionne
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-utiliser-vs-code-au-quotidien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Utiliser VS Code au quotidien
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-annotations-emmylua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les annotations EmmyLua
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="environnement-de-developpement">Environnement de développement<a class="headerlink" href="#environnement-de-developpement" title="Permanent link">&para;</a></h1>
+<p><em>Objectif : installer VS Code, Umbrella et EmmyLua pour coder avec autocomplétion.</em></p>
+<p>Cette page explique pas à pas comment installer et configurer les outils pour
+écrire du code de mod dans de bonnes conditions : VS Code, l'extension EmmyLua et
+la bibliothèque Umbrella. Rien de tout cela n'est nécessaire pour que le mod
+fonctionne en jeu : ce sont uniquement des outils de développement.</p>
+<h2 id="les-outils-et-leur-role">Les outils et leur rôle<a class="headerlink" href="#les-outils-et-leur-role" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VS Code</strong></td>
+<td>L'éditeur de code : le logiciel dans lequel tu ouvres les fichiers et tu écris le Lua.</td>
+</tr>
+<tr>
+<td><strong>EmmyLua</strong></td>
+<td>Une extension de VS Code : l'analyseur qui comprend le Lua, vérifie les types et lit les annotations <code>---@</code>.</td>
+</tr>
+<tr>
+<td><strong>Umbrella</strong></td>
+<td>Une bibliothèque de définitions de l'API de Project Zomboid : elle apprend à EmmyLua à reconnaître <code>IsoPlayer</code>, <code>Events</code>, <code>ISBaseTimedAction</code>, etc.</td>
+</tr>
+<tr>
+<td><strong><code>.emmyrc.json</code></strong></td>
+<td>Le fichier de configuration qui indique à EmmyLua où se trouvent Umbrella et le code du mod.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-installer-vs-code">1. Installer VS Code<a class="headerlink" href="#1-installer-vs-code" title="Permanent link">&para;</a></h2>
+<p>VS Code (Visual Studio Code) est un éditeur de code gratuit, disponible sur Windows,
+macOS et Linux.</p>
+<ol>
+<li>Télécharge-le sur https://code.visualstudio.com/</li>
+<li>Installe-le normalement. Sur Windows, coche « Ajouter au PATH » si l'installateur
+   le propose : cela permet d'utiliser la commande <code>code</code> dans un terminal.</li>
+<li>Lance VS Code.</li>
+</ol>
+<p>Quelques éléments de l'interface à connaître :</p>
+<ul>
+<li><strong>Explorateur</strong> (<code>Ctrl+Shift+E</code>) : la barre latérale gauche qui affiche
+  l'arborescence des fichiers et dossiers du projet ouvert.</li>
+<li><strong>Éditeur</strong> (au centre) : le fichier ouvert, avec numéros de ligne et coloration
+  du code.</li>
+<li><strong>Extensions</strong> (<code>Ctrl+Shift+X</code>) : le panneau pour installer des extensions
+  (comme EmmyLua).</li>
+<li><strong>Problèmes</strong> (<code>Ctrl+Shift+M</code>) : la liste des erreurs et avertissements signalés
+  par EmmyLua.</li>
+<li><strong>Palette de commandes</strong> (<code>Ctrl+Shift+P</code>) : permet de rechercher et lancer
+  n'importe quelle commande de VS Code.</li>
+<li><strong>Terminal intégré</strong> (menu <code>Terminal</code> → <code>Nouveau terminal</code>) : un terminal dont tu
+  n'as pas besoin pour ce mod.</li>
+</ul>
+<p>Facultatif : pour avoir l'interface en français, installe le paquet de langue
+(panneau <strong>Extensions</strong> → cherche « French Language Pack » → installe
+<code>ms-ceintl.vscode-language-pack-fr</code>).</p>
+<h2 id="2-ouvrir-le-dossier-du-mod">2. Ouvrir le dossier du mod<a class="headerlink" href="#2-ouvrir-le-dossier-du-mod" title="Permanent link">&para;</a></h2>
+<p>Ouvre le dossier de travail du mod, pas un fichier en particulier :
+<code>Fichier &gt; Ouvrir le dossier...</code>, puis sélectionne
+<code>%USERPROFILE%\Zomboid\Workshop\FingExampleMod</code>.</p>
+<p>Sur Windows, <code>%USERPROFILE%</code> correspond à <code>C:\Users\&lt;TonNom&gt;</code> : tu peux taper
+<code>%USERPROFILE%</code> dans la barre d'adresse du dialogue pour aller directement dans ton
+dossier utilisateur.</p>
+<p>Le dossier à ouvrir est celui qui contient <code>workshop.txt</code>, <code>README.md</code>, <code>Contents/</code>
+et <code>.emmyrc.json</code>. Si tu ouvres <code>Contents</code> ou un sous-dossier, les chemins relatifs
+de <code>.emmyrc.json</code> ne correspondront plus et l'autocomplétion ne fonctionnera pas
+correctement.</p>
+<p>Astuce : si la commande <code>code</code> est dans ton PATH, tu peux aussi ouvrir un terminal
+dans le dossier et taper <code>code .</code> (le point désigne le dossier courant).</p>
+<p>Quelques raccourcis utiles :</p>
+<table>
+<thead>
+<tr>
+<th>Raccourci</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+P</code></td>
+<td>ouvrir rapidement un fichier par son nom</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+F</code></td>
+<td>rechercher dans tous les fichiers du dossier</td>
+</tr>
+<tr>
+<td><code>Ctrl+Space</code></td>
+<td>déclencher l'autocomplétion</td>
+</tr>
+<tr>
+<td><code>F2</code></td>
+<td>renommer un symbole partout dans le dossier</td>
+</tr>
+<tr>
+<td><code>F12</code></td>
+<td>aller à la définition (par exemple vers Umbrella)</td>
+</tr>
+<tr>
+<td><code>Ctrl+S</code></td>
+<td>enregistrer le fichier courant</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-comprendre-les-chemins-relatifs-et-absolus">3. Comprendre les chemins relatifs et absolus<a class="headerlink" href="#3-comprendre-les-chemins-relatifs-et-absolus" title="Permanent link">&para;</a></h2>
+<p>Un <strong>chemin relatif</strong> part du dossier du projet. Par exemple :
+<code>Contents/mods/FingExampleMod/42/media/lua/client/FingExampleMod_Client.lua</code>.
+Il fonctionne sur toutes les machines.</p>
+<p>Un <strong>chemin absolu</strong> part de la racine du disque. Par exemple
+<code>C:/Users/&lt;TonNom&gt;/Zomboid/Workshop/FingExampleMod/...</code> ou
+<code>D:/Outils/Umbrella/library</code>. Il dépend de la machine et ne doit pas être écrit
+dans les fichiers qui accompagnent le mod.</p>
+<p>Règle pour ce projet : tous les chemins du mod et de la documentation sont relatifs
+(ou basés sur <code>%USERPROFILE%</code>). La seule exception est <code>.emmyrc.json</code>, qui doit
+pointer vers ton dossier Umbrella installé en dehors du projet.</p>
+<h2 id="4-telecharger-umbrella">4. Télécharger Umbrella<a class="headerlink" href="#4-telecharger-umbrella" title="Permanent link">&para;</a></h2>
+<p>Récupère Umbrella ici : https://github.com/PZ-Umbrella/Umbrella</p>
+<p>Décompresse l'archive où tu veux sur ta machine. Le dossier utile est <code>library/</code>
+(il contient <code>java/</code>, <code>lua/</code> et <code>events.lua</code>). Note son chemin complet : tu en auras
+besoin à l'étape 6.</p>
+<p>Prends la version <strong>stable</strong> pour le Build 42 stable, ou la version <strong>Unstable</strong> si
+tu travailles sur la branche instable.</p>
+<h2 id="5-installer-lextension-emmylua">5. Installer l'extension EmmyLua<a class="headerlink" href="#5-installer-lextension-emmylua" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Dans VS Code, ouvre le panneau <strong>Extensions</strong> (<code>Ctrl+Shift+X</code>).</li>
+<li>Cherche <code>EmmyLua</code>.</li>
+<li>Installe l'extension <strong>EmmyLua</strong> (éditeur <code>tangzx</code>), celle qui lit le fichier
+   <code>.emmyrc.json</code>.</li>
+<li>Tu n'as rien à régler dans VS Code : la configuration du projet est dans
+   <code>.emmyrc.json</code>.</li>
+</ol>
+<p>Extension facultative utile : <strong>Project Zomboid Scripts</strong>, qui colore et vérifie les
+fichiers de scripts d'objets et de recettes (<code>.txt</code> sous <code>media/scripts/</code>).</p>
+<h2 id="6-configurer-emmyrcjson">6. Configurer <code>.emmyrc.json</code><a class="headerlink" href="#6-configurer-emmyrcjson" title="Permanent link">&para;</a></h2>
+<p>Le fichier <code>.emmyrc.json</code> à la racine du projet indique à l'analyseur où trouver
+Umbrella et le code du mod. C'est le <strong>seul fichier à adapter à ta machine</strong> :
+celui fourni dans ce projet contient le chemin de l'auteur du mod, à remplacer par
+le tien.</p>
+<p>Ouvre <code>.emmyrc.json</code> et remplace la valeur de <code>workspace.library</code> par le chemin
+complet de ton dossier <code>library</code> d'Umbrella (celui noté à l'étape 4) :</p>
+<pre><code class="language-json">{
+    &quot;$schema&quot;: &quot;https://raw.githubusercontent.com/EmmyLuaLs/emmylua-analyzer-rust/refs/heads/main/crates/emmylua_code_analysis/resources/schema.json&quot;,
+    &quot;workspace&quot;: {
+        &quot;library&quot;: [&quot;C:/chemin/vers/Umbrella/library&quot;],
+        &quot;workspaceRoots&quot;: [
+            &quot;Contents/mods/**/**/42/media/lua&quot;
+        ]
+    },
+    &quot;runtime&quot;: {
+        &quot;requirePattern&quot;: [
+            &quot;shared/?.lua&quot;,
+            &quot;client/?.lua&quot;,
+            &quot;server/?.lua&quot;
+        ],
+        &quot;version&quot;: &quot;Lua5.1&quot;
+    },
+    &quot;diagnostics&quot;: {
+    }
+}
+</code></pre>
+<p>Remarque : dans un fichier JSON, le caractère <code>\</code> doit être doublé
+(<code>"D:\\Outils\\Umbrella\\library"</code>) ou remplacé par <code>/</code>
+(<code>"D:/Outils/Umbrella/library"</code>). Les deux formes fonctionnent.</p>
+<p>Les autres champs n'ont pas besoin d'être modifiés :</p>
+<ul>
+<li><code>workspaceRoots</code> : <code>Contents/mods/**/**/42/media/lua</code> indique où se trouve le code
+  Lua du mod (chemin relatif, identique chez tout le monde) ;</li>
+<li><code>runtime.requirePattern</code> : <code>shared/?.lua</code>, <code>client/?.lua</code>, <code>server/?.lua</code> reproduit
+  la façon dont Project Zomboid résout les <code>require</code> ;</li>
+<li><code>runtime.version</code> : <code>Lua5.1</code> (Project Zomboid utilise Kahlua, basé sur Lua 5.1).</li>
+</ul>
+<h2 id="7-verifier-que-tout-fonctionne">7. Vérifier que tout fonctionne<a class="headerlink" href="#7-verifier-que-tout-fonctionne" title="Permanent link">&para;</a></h2>
+<p>Ouvre un des fichiers Lua du mod (par exemple <code>FingExampleMod_Client.lua</code> avec <code>Ctrl+P</code>).
+Tu dois obtenir :</p>
+<ul>
+<li>l'autocomplétion sur <code>item:getFullType()</code>, <code>player:getInventory()</code>,
+  <code>context:addOption(...)</code>, etc. ;</li>
+<li>une info-bulle quand tu survoles une méthode ;</li>
+<li>« Aller à la définition » (<code>F12</code>) vers les fichiers d'Umbrella ;</li>
+<li>les erreurs de type signalées dans le panneau <strong>Problèmes</strong> (<code>Ctrl+Shift+M</code>) avant
+  même de lancer le jeu.</li>
+</ul>
+<p>Toutes les alertes de ce panneau ne sont pas bloquantes : certaines signalent
+simplement un champ ou une fonction vanilla qui n'est pas encore décrit dans
+Umbrella.</p>
+<h2 id="8-utiliser-vs-code-au-quotidien">8. Utiliser VS Code au quotidien<a class="headerlink" href="#8-utiliser-vs-code-au-quotidien" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Ouvre le dossier du projet (étape 2).</li>
+<li>Ouvre un fichier avec <code>Ctrl+P</code> (par exemple <code>FingExampleMod_Client.lua</code>).</li>
+<li>Écris ton code : l'autocomplétion apparaît quand tu tapes <code>item:</code> ou <code>player:</code>.
+   Survole une méthode pour voir son aide. Les erreurs de type apparaissent dans le
+   panneau <strong>Problèmes</strong> (<code>Ctrl+Shift+M</code>).</li>
+<li>Enregistre avec <code>Ctrl+S</code>. Le jeu lit les fichiers sur le disque : un fichier non
+   enregistré n'est pas pris en compte.</li>
+<li>Lance le jeu pour tester : il lit directement ta copie de travail dans
+   <code>%USERPROFILE%\Zomboid\Workshop\FingExampleMod</code>.</li>
+<li>En cas de problème en jeu, ouvre <code>%USERPROFILE%\Zomboid\console.txt</code> et cherche
+   les lignes qui commencent par <code>[FingExampleMod]</code> (ou les erreurs Lua).</li>
+</ol>
+<h2 id="les-annotations-emmylua">Les annotations EmmyLua<a class="headerlink" href="#les-annotations-emmylua" title="Permanent link">&para;</a></h2>
+<p>Les annotations sont des <strong>commentaires</strong> qui commencent par <code>---@</code>. Lua les ignore
+à l'exécution, mais l'analyseur les lit. Les plus utiles :</p>
+<table>
+<thead>
+<tr>
+<th>Annotation</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>---@param nom type</code></td>
+<td>type d'un paramètre de fonction</td>
+</tr>
+<tr>
+<td><code>---@return type</code></td>
+<td>type de retour d'une fonction</td>
+</tr>
+<tr>
+<td><code>---@field nom type</code></td>
+<td>champ d'une classe</td>
+</tr>
+<tr>
+<td><code>---@type type</code></td>
+<td>type d'une variable ou d'une globale</td>
+</tr>
+<tr>
+<td><code>---@class Nom : Parent</code></td>
+<td>déclare une classe (et son héritage)</td>
+</tr>
+<tr>
+<td><code>---@alias Nom type</code></td>
+<td>crée un alias de type</td>
+</tr>
+<tr>
+<td><code>---@meta</code></td>
+<td>marque un fichier de définitions (bibliothèque)</td>
+</tr>
+<tr>
+<td><code>---@diagnostic ...</code></td>
+<td>désactive ou force un diagnostic sur une ligne</td>
+</tr>
+</tbody>
+</table>
+<p>Quelques exemples tirés de ce mod :</p>
+<pre><code class="language-lua">---@class ISFingExampleModAction : ISBaseTimedAction
+---@field character IsoPlayer
+---@field item InventoryItem
+ISFingExampleModAction = ISBaseTimedAction:derive(&quot;ISFingExampleModAction&quot;)
+</code></pre>
+<pre><code class="language-lua">---@param playerNum integer
+---@param context ISContextMenu
+---@param items table
+local function onFillInventoryObjectContextMenu(playerNum, context, items)
+</code></pre>
+<pre><code class="language-lua">---@type string
+FingExampleMod.ID = &quot;FingExampleMod&quot;
+</code></pre>
+<p>Tu peux aussi écrire <code>---@diagnostic disable-next-line: undefined-field</code> quand tu
+sais qu'un champ existe mais qu'il n'est pas encore décrit dans Umbrella.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href=".." class="md-footer__link md-footer__link--prev" aria-label="Précédent: Accueil">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Accueil
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../premiers-pas/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Premiers pas">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Premiers pas
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

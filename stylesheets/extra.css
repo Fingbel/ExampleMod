@@ -1,0 +1,259 @@
+/* ------------------------------------------------------------------
+   Identité visuelle : encre, sarcelle et orange signal
+   ------------------------------------------------------------------ */
+:root,
+[data-md-color-primary][data-md-color-accent] {
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --md-primary-fg-color: #0f6b63;
+  --md-primary-fg-color--light: #14857b;
+  --md-primary-fg-color--dark: #0a4a44;
+  --md-accent-fg-color: #e8590c;
+  --md-accent-fg-color--transparent: #e8590c1a;
+
+  --hero-from: #083b36;
+  --hero-mid: #0f6b63;
+  --hero-to: #17968a;
+  --hero-glow: rgba(232, 89, 12, 0.5);
+  --card-bg: #ffffff;
+  --card-border: #d3e6e2;
+  --card-shadow: rgba(8, 60, 54, 0.14);
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #f5faf9;
+  --md-code-bg-color: #e7f1ef;
+  --md-typeset-a-color: #0b7a6f;
+}
+
+[data-md-color-scheme="slate"],
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-primary-fg-color: #10302e;
+  --md-primary-fg-color--light: #15423f;
+  --md-primary-fg-color--dark: #081615;
+  --md-accent-fg-color: #ff9e64;
+  --md-accent-fg-color--transparent: #ff9e641a;
+  --md-default-bg-color: #0c1415;
+  --md-default-bg-color--light: #111c1d;
+  --md-default-bg-color--lighter: #162324;
+  --md-default-bg-color--lightest: #1c2c2d;
+  --md-code-bg-color: #12201f;
+  --md-typeset-a-color: #5eead4;
+
+  --hero-from: #0a2725;
+  --hero-mid: #0f5a54;
+  --hero-to: #168378;
+  --hero-glow: rgba(255, 158, 100, 0.35);
+  --card-bg: #12201f;
+  --card-border: #203734;
+  --card-shadow: rgba(0, 0, 0, 0.4);
+}
+
+/* Barre supérieure : dégradé sarcelle discret */
+.md-header {
+  background: linear-gradient(90deg, #0a4a44 0%, #0f6b63 55%, #14857b 100%);
+}
+
+[data-md-color-scheme="slate"] .md-header {
+  background: linear-gradient(90deg, #071514 0%, #0d2927 55%, #103b37 100%);
+}
+
+/* Mise en page et typographie */
+
+.md-grid {
+  max-width: 74rem;
+}
+
+.md-typeset {
+  font-size: 0.87rem;
+  line-height: 1.75;
+}
+
+.md-typeset p,
+.md-typeset li,
+.md-typeset blockquote,
+.md-typeset td {
+  font-family: var(--sans);
+}
+
+.md-typeset p {
+  text-align: left;
+}
+
+.md-typeset a {
+  text-underline-offset: 2px;
+}
+
+.md-typeset code {
+  font-family: var(--mono);
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: var(--sans);
+}
+
+.md-typeset h1 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.md-typeset h1::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 4px;
+  margin-top: 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--md-accent-fg-color), var(--md-typeset-a-color));
+}
+
+.md-typeset h2 {
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-top: 2.3em;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset h3 {
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+/* Ligne d'objectif en tête de page */
+
+.md-typeset h1 + p:has(> em:only-child) {
+  margin: 0 0 1.7rem;
+  padding: 0.65rem 0.95rem;
+  border-left: 3px solid var(--md-accent-fg-color);
+  border-radius: 0 8px 8px 0;
+  background: var(--md-code-bg-color);
+}
+
+.md-typeset h1 + p:has(> em:only-child) em {
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Encadrés */
+
+.md-typeset blockquote {
+  border-left: 3px solid var(--md-accent-fg-color);
+  background: var(--md-code-bg-color);
+  padding: 0.65rem 0.95rem;
+  border-radius: 0 8px 8px 0;
+  font-style: normal;
+}
+
+/* Page d'accueil : bandeau et cartes */
+
+.hero {
+  margin: 0 0 2rem;
+  padding: 3.2rem 2.6rem 2.8rem;
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 140% at 88% 12%, var(--hero-glow) 0%, transparent 55%),
+    linear-gradient(135deg, var(--hero-from) 0%, var(--hero-mid) 55%, var(--hero-to) 100%);
+  box-shadow: 0 22px 45px -28px rgba(5, 60, 55, 0.7);
+}
+
+.hero h1 {
+  margin: 0 0 0.5rem;
+  color: #ffffff;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.hero h1::after {
+  background: linear-gradient(90deg, #ffb37a, #ffd7b5);
+}
+
+.hero p,
+.hero .md-typeset p {
+  margin: 0;
+  max-width: 38rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: left;
+}
+
+.home-cards .grid.cards > ul > li {
+  position: relative;
+  padding: 1.2rem 1.35rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 26px -22px var(--card-shadow);
+  transition: border-color 150ms, box-shadow 150ms, transform 150ms;
+}
+
+.home-cards .card-eyebrow {
+  margin-bottom: 0.25rem;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--md-accent-fg-color);
+}
+
+.home-cards .grid.cards > ul > li strong {
+  font-size: 1.02rem;
+}
+
+/* Le texte d'introduction garde une mesure lisible même quand la page est large */
+.home-intro {
+  max-width: 46rem;
+  margin-top: 2.4rem;
+}
+
+/* Cartes : la bordure s'allume au survol */
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > ol > li:hover {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 16px 30px -20px var(--md-accent-fg-color);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-cards .grid.cards > ul > li {
+    transition: none;
+  }
+
+  .md-typeset .grid.cards > ul > li:hover,
+  .md-typeset .grid.cards > ol > li:hover {
+    transform: none;
+  }
+}
+
+/* Toute la carte est cliquable : le lien s'étend sur la surface de la carte */
+.home-cards .grid.cards > ul > li > p > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.home-cards .grid.cards > ul > li:hover strong {
+  color: var(--md-accent-fg-color);
+}
+
+/* Tableaux */
+
+.md-typeset table:not([class]) th {
+  background: var(--md-code-bg-color);
+}
+
+@media print {
+  .md-typeset {
+    font-size: 11pt;
+  }
+}
