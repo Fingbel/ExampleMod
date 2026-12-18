@@ -1,3 +1,0 @@
-ContextMenu_EN = {
-    ContextMenu_ExampleMod_Action = "ExampleMod: Do Example Action",
-}

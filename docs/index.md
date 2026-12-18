@@ -24,7 +24,7 @@ fichier.
 | [Portées Lua](portees-lua.html) | `shared/`, `client/`, `server/` et les gardes `isServer()` / `isClient()`. |
 | [Menus contextuels](menus-contextuels.html) | Ajouter des options au clic droit (inventaire et monde). |
 | [Actions temporisées](actions-temporisees.html) | Le schéma `ISBaseTimedAction` et la barre de progression. |
-| [Traductions](traductions.html) | `ContextMenu_*.txt`, `Sandbox.json`, `getText()`, EN/FR. |
+| [Traductions](traductions.html) | `ContextMenu.json`, `Sandbox.json`, `getText()`, EN/FR. |
 | [Options Sandbox](options-sandbox.html) | `sandbox-options.txt`, `SandboxVars`, traduction. |
 | [Visite guidée d'ExampleMod](visite-guidee.html) | Le code de l'exemple fichier par fichier et son exécution. |
 | [Environnement de dev](environnement-dev.html) | VS Code, Umbrella, EmmyLua et `.emmyrc.json`. |

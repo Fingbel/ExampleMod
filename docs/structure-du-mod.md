@@ -23,8 +23,10 @@ ExampleMod/                          <- copie de travail locale
             ui/examplemod_icon.png
             lua/
               shared/ExampleMod_Shared.lua
-              shared/Translate/EN/...
-              shared/Translate/FR/...
+              shared/Translate/EN/ContextMenu.json
+              shared/Translate/EN/Sandbox.json
+              shared/Translate/FR/ContextMenu.json
+              shared/Translate/FR/Sandbox.json
               client/ExampleMod_Client.lua
               client/TimedActions/ISExampleModAction.lua
               server/ExampleMod_Server.lua

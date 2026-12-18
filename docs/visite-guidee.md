@@ -184,11 +184,12 @@ Son texte est traduit dans `Translate/EN/Sandbox.json` et
 }
 ```
 
-Et le libellé du menu est dans `ContextMenu_EN.txt` / `ContextMenu_FR.txt` :
+Et le libellé du menu est dans `Translate/EN/ContextMenu.json` et
+`Translate/FR/ContextMenu.json` :
 
-```lua
-ContextMenu_FR = {
-    ContextMenu_ExampleMod_Action = "ExampleMod : Action d'exemple",
+```json
+{
+    "ContextMenu_ExampleMod_Action": "ExampleMod : Action d'exemple"
 }
 ```
 
