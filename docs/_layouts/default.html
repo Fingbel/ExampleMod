@@ -4,34 +4,101 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ site.description }}">
+  <meta name="description" content="{{ page.description | default: site.description }}">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/docs.js" defer></script>
 </head>
 <body>
+{% assign page_section = "" %}
+{% assign found = false %}
+{% assign prev_url = "" %}
+{% assign prev_title = "" %}
+{% assign next_url = "" %}
+{% assign next_title = "" %}
+{% for item in site.nav %}
+  {% assign target = item.url | replace: ".html", ".md" %}
+  {% if found and next_url == "" %}
+    {% assign next_url = item.url %}
+    {% assign next_title = item.title %}
+  {% endif %}
+  {% if page.name == target %}
+    {% assign found = true %}
+    {% assign page_section = item.section %}
+  {% endif %}
+  {% unless found %}
+    {% assign prev_url = item.url %}
+    {% assign prev_title = item.title %}
+  {% endunless %}
+{% endfor %}
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
   <header class="site-header">
-    <div class="wrap">
-      <a class="site-title" href="index.html">{{ site.title }}</a>
-      <p class="site-tagline">{{ site.tagline }}</p>
+    <div class="wrap header-inner">
+      <div class="branding">
+        <a class="site-title" href="index.html">{{ site.title }}</a>
+        <p class="site-tagline">{{ site.tagline }}</p>
+      </div>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Navigation</button>
     </div>
   </header>
 
   <div class="wrap layout">
-    <aside class="site-nav" aria-label="Navigation">
+    <aside class="site-nav" id="site-nav" aria-label="Navigation de la documentation">
+      <input class="nav-filter" id="nav-filter" type="search" placeholder="Filtrer la navigation…" aria-label="Filtrer la navigation">
       <nav>
-        <ul>
-          {% for item in site.nav %}
-            {% assign target = item.url | replace: ".html", ".md" %}
-            {% assign active = "" %}
-            {% if page.name == target %}{% assign active = " active" %}{% endif %}
-            <li><a class="nav-link{{ active }}" href="{{ item.url }}">{{ item.title }}</a></li>
-          {% endfor %}
-        </ul>
+      {% assign current_section = "" %}
+      {% for item in site.nav %}
+        {% assign target = item.url | replace: ".html", ".md" %}
+        {% if item.section != current_section %}
+          {% if current_section != "" %}</ul></div>{% endif %}
+          <div class="nav-group">
+          <p class="nav-section">{{ item.section }}</p>
+          <ul>
+          {% assign current_section = item.section %}
+        {% endif %}
+        <li><a class="nav-link{% if page.name == target %} active{% endif %}" href="{{ item.url }}"{% if page.name == target %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+      {% endfor %}
+      {% if current_section != "" %}</ul></div>{% endif %}
       </nav>
     </aside>
 
-    <main class="content">
-      {{ content }}
+    <main class="content" id="contenu">
+      {% unless page.name == "index.md" %}
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="index.html">Accueil</a>
+        {% if page_section != "" %}<span class="sep" aria-hidden="true">/</span><span>{{ page_section }}</span>{% endif %}
+        <span class="sep" aria-hidden="true">/</span><span class="current">{{ page.title }}</span>
+      </nav>
+      {% endunless %}
+
+      <article>
+        {{ content }}
+      </article>
+
+      {% if found %}
+        {% if prev_url != "" or next_url != "" %}
+        <nav class="prev-next" aria-label="Pages précédente et suivante">
+          {% if prev_url != "" %}
+          <a class="prev" href="{{ prev_url }}">
+            <span class="direction">← Précédent</span>
+            <span class="page-name">{{ prev_title }}</span>
+          </a>
+          {% else %}<span></span>{% endif %}
+          {% if next_url != "" %}
+          <a class="next" href="{{ next_url }}">
+            <span class="direction">Suivant →</span>
+            <span class="page-name">{{ next_title }}</span>
+          </a>
+          {% endif %}
+        </nav>
+        {% endif %}
+      {% endif %}
     </main>
+
+    <aside class="page-toc" aria-label="Sur cette page">
+      <p class="toc-title">Sur cette page</p>
+      <nav id="toc"></nav>
+    </aside>
   </div>
 
   <footer class="site-footer">

@@ -13,6 +13,10 @@ Le code complet de l'exemple se trouve dans le projet, sous
 
 ## Le guide
 
+Tout au long du guide, **ExampleMod** sert de fil rouge : chaque notion est
+illustrée par un extrait du mod, et la visite guidée reprend le code fichier par
+fichier.
+
 | Page | Contenu |
 |---|---|
 | [Premiers pas](premiers-pas.html) | Ce qu'est un mod, comment le jeu le charge, premier mod. |
@@ -22,9 +26,23 @@ Le code complet de l'exemple se trouve dans le projet, sous
 | [Actions temporisées](actions-temporisees.html) | Le schéma `ISBaseTimedAction` et la barre de progression. |
 | [Traductions](traductions.html) | `ContextMenu_*.txt`, `Sandbox.json`, `getText()`, EN/FR. |
 | [Options Sandbox](options-sandbox.html) | `sandbox-options.txt`, `SandboxVars`, traduction. |
+| [Visite guidée d'ExampleMod](visite-guidee.html) | Le code de l'exemple fichier par fichier et son exécution. |
 | [Environnement de dev](environnement-dev.html) | VS Code, Umbrella, EmmyLua et `.emmyrc.json`. |
 | [Publier](publier.html) | Envoyer le mod sur le Workshop et gérer les versions. |
 | [Glossaire](glossaire.html) | Les termes techniques du modding. |
+
+## Parcours conseillé
+
+1. [Premiers pas](premiers-pas.html) et [Structure du mod](structure-du-mod.html)
+   pour créer un mod minimal.
+2. [Portées Lua](portees-lua.html) pour savoir où placer ton code.
+3. [Menus contextuels](menus-contextuels.html) puis
+   [Actions temporisées](actions-temporisees.html) pour ajouter une interaction.
+4. [Traductions](traductions.html) et [Options Sandbox](options-sandbox.html) pour
+   rendre le mod agréable à utiliser.
+5. [Visite guidée d'ExampleMod](visite-guidee.html) pour assembler le tout.
+6. [Environnement de développement](environnement-dev.html) pour coder avec
+   l'autocomplétion, puis [Publier](publier.html).
 
 ## Ce que fait ExampleMod
 

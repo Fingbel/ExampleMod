@@ -29,6 +29,7 @@ La documentation complète se trouve dans le dossier `docs/` :
 - [Actions temporisées](docs/actions-temporisees.md)
 - [Traductions](docs/traductions.md)
 - [Options Sandbox](docs/options-sandbox.md)
+- [Visite guidée d'ExampleMod](docs/visite-guidee.md)
 - [Environnement de développement (VS Code, Umbrella, EmmyLua)](docs/environnement-dev.md)
 - [Publier](docs/publier.md)
 - [Glossaire](docs/glossaire.md)

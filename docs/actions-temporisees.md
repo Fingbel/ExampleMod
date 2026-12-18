@@ -125,5 +125,6 @@ Voir [Menus contextuels](menus-contextuels.html) pour le contexte complet.
 ## La suite
 
 - [Traductions](traductions.html)
+- [Visite guidée d'ExampleMod](visite-guidee.html)
 - [Environnement de dev](environnement-dev.html) : les annotations `---@` et
   l'autocomplétion sur `ISBaseTimedAction`.
