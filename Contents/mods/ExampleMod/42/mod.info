@@ -1,0 +1,7 @@
+name=ExampleMod
+id=ExampleMod
+description=Un mod d'exemple très commenté pour Project Zomboid (Build 42). Faites un clic droit sur un marteau dans votre inventaire pour l'essayer. Lisez README.md pour découvrir chaque fichier.
+poster=poster.png
+modversion=42-1.0.0
+versionMin=42.0.0
+url=

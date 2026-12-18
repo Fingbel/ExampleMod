@@ -1,0 +1,3 @@
+ContextMenu_FR = {
+    ContextMenu_ExampleMod_Action = "ExampleMod : Action d'exemple",
+}

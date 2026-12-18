@@ -1,0 +1,46 @@
+---
+title: Accueil
+---
+
+# Modding Project Zomboid
+
+Bienvenue ! Ce site accompagne **ExampleMod**, un mod d'exemple très commenté pour
+**Project Zomboid (Build 42)**, et rassemble des notes pour apprendre à modder le
+jeu pas à pas.
+
+Le code complet de l'exemple se trouve dans le dépôt, sous
+`Contents/mods/ExampleMod/42/`.
+
+## Le guide
+
+| Page | Contenu |
+|---|---|
+| [Premiers pas](premiers-pas.html) | Ce qu'est un mod, comment le jeu le charge, premier mod. |
+| [Structure du mod](structure-du-mod.html) | Arborescence, `mod.info`, `workshop.txt`, dossiers de `media/`. |
+| [Portées Lua](portees-lua.html) | `shared/`, `client/`, `server/` et les gardes `isServer()` / `isClient()`. |
+| [Menus contextuels](menus-contextuels.html) | Ajouter des options au clic droit (inventaire et monde). |
+| [Actions temporisées](actions-temporisees.html) | Le schéma `ISBaseTimedAction` et la barre de progression. |
+| [Traductions](traductions.html) | `ContextMenu_*.txt`, `Sandbox.json`, `getText()`, EN/FR. |
+| [Options Sandbox](options-sandbox.html) | `sandbox-options.txt`, `SandboxVars`, traduction. |
+| [Environnement de dev](environnement-dev.html) | VS Code, Umbrella, EmmyLua et `.emmyrc.json`. |
+| [Publier](publier.html) | Envoyer le mod sur le Workshop et gérer les versions. |
+| [Glossaire](glossaire.html) | Les termes techniques du modding. |
+
+## Ce que fait ExampleMod
+
+Une fois le mod activé, fais un clic droit sur un **marteau** (Hammer) dans ton
+inventaire :
+
+- `ExampleMod: Do Example Action (0)` apparaît dans le menu ;
+- un clic lance une barre de progression d'environ 3 secondes (une *TimedAction*) ;
+- quand la barre est pleine, le libellé passe à `(1)` et le personnage dit
+  « ExampleMod : action terminée ! » ;
+- `console.txt` reçoit des lignes `[ExampleMod]` qui confirment l'exécution.
+
+Aucune autre partie du jeu n'est modifiée : le mod peut être activé sur n'importe
+quelle sauvegarde sans risque.
+
+## Avertissement
+
+Ce guide est écrit pour le **Build 42** de Project Zomboid. Le Build 41 utilise une
+arborescence différente (voir [Structure du mod](structure-du-mod.html)).

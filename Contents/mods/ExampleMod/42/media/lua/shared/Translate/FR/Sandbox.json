@@ -1,0 +1,5 @@
+{
+    "Sandbox_ExampleMod": "ExampleMod",
+    "Sandbox_ExampleMod_Enabled": "Activer ExampleMod",
+    "Sandbox_ExampleMod_Enabled_tooltip": "Active ou désactive les actions d'exemple d'ExampleMod."
+}

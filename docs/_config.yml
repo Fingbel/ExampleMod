@@ -1,0 +1,35 @@
+title: "Modding Project Zomboid"
+tagline: "Guide et exemple de mod pour Project Zomboid (Build 42)"
+description: "Apprendre à modder Project Zomboid (Build 42) avec ExampleMod : structure d'un mod, Lua, menus contextuels, actions temporisées, traductions, options Sandbox, VS Code, Umbrella et EmmyLua."
+lang: fr
+markdown: kramdown
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+
+nav:
+  - title: "Accueil"
+    url: "index.html"
+  - title: "Premiers pas"
+    url: "premiers-pas.html"
+  - title: "Structure du mod"
+    url: "structure-du-mod.html"
+  - title: "Portées Lua"
+    url: "portees-lua.html"
+  - title: "Menus contextuels"
+    url: "menus-contextuels.html"
+  - title: "Actions temporisées"
+    url: "actions-temporisees.html"
+  - title: "Traductions"
+    url: "traductions.html"
+  - title: "Options Sandbox"
+    url: "options-sandbox.html"
+  - title: "Environnement de dev"
+    url: "environnement-dev.html"
+  - title: "Publier"
+    url: "publier.html"
+  - title: "Glossaire"
+    url: "glossaire.html"

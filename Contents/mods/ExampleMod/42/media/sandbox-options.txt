@@ -1,0 +1,8 @@
+VERSION = 1,
+
+option ExampleMod.Enabled {
+    type = boolean,
+    default = true,
+    page = ExampleMod,
+    translation = ExampleMod_Enabled,
+}
