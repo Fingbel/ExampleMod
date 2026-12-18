@@ -8,27 +8,38 @@ title: Portées Lua
 
 ## Le jeu charge tout automatiquement
 
-Tous les fichiers `.lua` placés sous `media/lua/` sont chargés au démarrage : il
-n'y a pas de liste à tenir. En revanche, l'ordre exact entre fichiers n'est pas
+Tous les fichiers `.lua` placés sous `media/lua/` sont chargés automatiquement,
+selon leur dossier : il n'y a pas de liste à tenir. En revanche, l'ordre exact entre
+fichiers n'est pas
 garanti : ne compte pas sur un fichier pour définir une globale avant un autre.
 Range tes données dans une table dédiée et branche ton code sur des événements
 (`Events.OnGameStart`, etc.) plutôt que sur l'ordre de chargement.
 
 ## Les trois portées
 
-| Portée | S'exécute sur | Sert à |
+| Portée | Chargée sur | Sert à |
 |---|---|---|
-| `shared/` | client et serveur, en premier | constantes, fonctions utilitaires, logique partagée |
-| `client/` | le jeu du joueur uniquement | interface, menus contextuels, entrées clavier, actions temporisées |
-| `server/` | le serveur (et l'hôte en solo) | validation, sauvegarde, apparition du butin |
+| `shared/` | client, serveur et solo (en premier) | constantes, fonctions utilitaires, logique partagée |
+| `client/` | client et solo | interface, menus contextuels, entrées clavier, actions temporisées |
+| `server/` | serveur et solo | validation, sauvegarde, apparition du butin |
 
-En solo, le jeu fait tourner les deux côtés localement.
+En solo, le jeu fait tourner les deux côtés localement : les trois dossiers sont donc
+chargés.
 
 ## Les gardes `isServer()` et `isClient()`
 
-Le jeu charge tous les fichiers, y compris sur un serveur dédié ou un client
-multijoueur. Pour éviter que du code d'interface tourne sur le serveur (ou
-l'inverse), on place un test en tête de fichier.
+Quand un fichier doit tourner dans un environnement plus restreint que son dossier
+(par exemple un fichier `shared/` réservé au serveur, ou du code qui ne doit pas
+tourner en solo), on place un test en tête de fichier. Le `return` coupe tout le
+reste du fichier : les fonctions et variables qu'il contient ne sont pas définies.
+
+| Le fichier doit s'exécuter… | Test à placer en tête |
+|---|---|
+| côté serveur ou en solo (le plus courant) | `if isClient() then return end` |
+| côté client ou en solo (ou placer le fichier dans `lua/client/`) | `if isServer() then return end` |
+| côté client uniquement (pas en solo) | `if not isClient() then return end` |
+| côté serveur uniquement (pas en solo) | `if not isServer() then return end` |
+| en solo uniquement | `if isClient() or isServer() then return end` |
 
 Dans un fichier `client/` :
 
@@ -42,8 +53,30 @@ Dans un fichier `server/` :
 if isClient() then return end
 ```
 
-En solo, `isServer()` et `isClient()` valent tous les deux `false` : les fichiers
-`client/` et `server/` s'exécutent donc normalement.
+À l'intérieur d'un même fichier, on peut aussi choisir un bloc selon
+l'environnement :
+
+```lua
+if isClient() then
+    -- code exécuté côté client
+elseif isServer() then
+    -- code exécuté côté serveur
+else
+    -- code exécuté en solo
+end
+```
+
+En solo, `isServer()` et `isClient()` valent tous les deux `false`. Pour tester le
+solo, un helper suffit :
+
+```lua
+local function isSinglePlayer()
+    return not isClient() and not isServer()
+end
+```
+
+Pour vérifier si un joueur est admin : `isAdmin()` côté client et
+`IsoPlayer.getAccessLevel()` côté serveur (voir [Réseau (multijoueur)](reseau.md)).
 
 ## Le code utile passe par les événements
 
@@ -110,7 +143,10 @@ require "TimedActions/ISBaseTimedAction"
 
 - Mettre `if isServer() then return end` dans un fichier `shared/` : le code ne
   tournerait pas côté serveur.
-- Oublier le garde dans un fichier `client/` ou `server/`.
+- Croire que `isClient()` ou `isServer()` vaut `true` en solo : les deux valent
+  `false`, d'où le helper `isSinglePlayer()`.
+- Utiliser `if not isClient() then return end` pour un fichier qui doit aussi
+  tourner en solo : ce test exclut le solo.
 - Appeler `getPlayer()` au chargement du fichier : il n'y a pas encore de joueur.
   Attends `Events.OnGameStart` ou `Events.OnCreatePlayer`.
 - Créer des globales sans préfixe.

@@ -5,9 +5,9 @@
     endroit pour l'interface, les menus contextuels, les entrées clavier
     et tout ce qui ajoute des actions temporisées à la file.
 
-    Le test ci-dessous empêche ce fichier de faire quoi que ce soit sur
-    un serveur dédié (où le jeu charge tous les fichiers, mais où
-    isServer() vaut true).
+    Le dossier client/ limite déjà ce fichier au client et au solo. Le
+    test ci-dessous est une sécurité recommandée : il coupe le fichier
+    s'il était chargé côté serveur (où isServer() vaut true).
 ]]
 
 if isServer() then return end

@@ -26,21 +26,22 @@ dans `Contents/mods/FingExampleMod/42/` : ouvre-le à côté du guide et compare
 - **Étape 5** — [Actions temporisées](actions-temporisees.md) : lancer une action avec barre de progression.
 - **Étape 6** — [Traductions](traductions.md) : afficher les textes en anglais et en français.
 - **Étape 7** — [Options Sandbox](options-sandbox.md) : rendre le mod configurable par les joueurs.
+- **Étape 8** — [Réseau (multijoueur)](reseau.md) : faire communiquer client et serveur et synchroniser les données.
 
 ### 3. Lire l'exemple complet
 
-- **Étape 8** — [Visite guidée de FingExampleMod](visite-guidee.md) : parcourir le code de l'exemple fichier par fichier.
+- **Étape 9** — [Visite guidée de FingExampleMod](visite-guidee.md) : parcourir le code de l'exemple fichier par fichier.
 
 ### 4. Outils et publication
 
-- **Étape 9** — [Environnement de développement](environnement-dev.md) : installer VS Code, Umbrella et EmmyLua.
-- **Étape 10** — [Publier](publier.md) : envoyer le mod sur le Steam Workshop.
+- **Étape 10** — [Environnement de développement](environnement-dev.md) : installer VS Code, Umbrella et EmmyLua.
+- **Étape 11** — [Publier](publier.md) : envoyer le mod sur le Steam Workshop.
 
 ## Ce que tu sauras faire
 
 À la fin du parcours, tu auras un mod fonctionnel avec un menu contextuel, une
-action temporisée, des textes traduits et une option Sandbox, et tu sauras le
-tester puis le publier.
+action temporisée, des textes traduits et une option Sandbox, tu connaîtras les
+bases du réseau client/serveur, et tu sauras le tester puis le publier.
 
 Besoin d'un terme ? Le [glossaire](glossaire.md) rassemble le vocabulaire du
 modding.

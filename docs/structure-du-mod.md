@@ -92,9 +92,9 @@ Voir [Publier](publier.md) pour le cycle de publication.
 
 | Chemin | Contenu |
 |---|---|
-| `lua/shared/` | Lua chargé côté client ET serveur, en premier. |
-| `lua/client/` | Lua chargé uniquement côté joueur (interface, menus, actions). |
-| `lua/server/` | Lua chargé uniquement côté serveur / hôte solo. |
+| `lua/shared/` | Lua chargé côté client, serveur et solo, en premier. |
+| `lua/client/` | Lua chargé côté joueur et en solo (interface, menus, actions). |
+| `lua/server/` | Lua chargé côté serveur et en solo. |
 | `lua/client/TimedActions/` | Actions temporisées (barre de progression). |
 | `lua/shared/Translate/<LANGUE>/` | Traductions (`EN`, `FR`, etc.). |
 | `ui/` | Images d'interface (icônes de menus, etc.). |

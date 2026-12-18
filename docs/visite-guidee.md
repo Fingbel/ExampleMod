@@ -4,7 +4,7 @@ title: Visite guidée de FingExampleMod
 
 # Visite guidée de FingExampleMod
 
-*Étape 8 — Objectif : relire le code complet de FingExampleMod et voir comment les pièces s'assemblent.*
+*Étape 9 — Objectif : relire le code complet de FingExampleMod et voir comment les pièces s'assemblent.*
 
 Cette page parcourt le mod d'exemple fichier par fichier et montre comment les
 briques présentées dans le guide s'assemblent à l'exécution. Garde le dossier
@@ -160,7 +160,9 @@ Events.OnServerStarted.Add(onServerStarted)
 ```
 
 Il montre le test de portée et l'utilisation d'un événement serveur. Une action
-solo comme celle de l'exemple n'a pas besoin de code serveur.
+solo comme celle de l'exemple n'a pas besoin de code serveur. Pour un mod
+multijoueur, c'est ici que tu traiterais les commandes envoyées par les clients
+(voir [Réseau (multijoueur)](reseau.md)).
 
 ## Sandbox et traductions
 

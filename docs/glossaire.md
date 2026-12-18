@@ -38,6 +38,25 @@ title: Glossaire
   (`IsoPlayer`, `Events`, `getText`, etc.).
 - **Portée (`shared/`, `client/`, `server/`)** : endroit où placer un fichier Lua
   selon qu'il doit tourner côté client, côté serveur, ou les deux.
+- **`isClient()` / `isServer()`** : tests d'environnement ; en solo, les deux valent
+  `false`.
+- **Solo (`isSinglePlayer`)** : helper `not isClient() and not isServer()`.
+- **Commande réseau** : message échangé entre client et serveur avec
+  `sendClientCommand` / `sendServerCommand`, traité par `Events.OnClientCommand` /
+  `Events.OnServerCommand`.
+- **Module / nom de commande** : identifiants d'une commande réseau ; le module est
+  en général le nom du mod.
+- **Données simples (POD)** : seuls types transmissibles dans une commande
+  (chaînes, booléens, nombres, tables), à l'exclusion des objets Java.
+- **`onlineID`** : identifiant temporaire d'un joueur ou d'un zombie en
+  multijoueur (`player:getOnlineID()`, `getPlayerByOnlineID(id)`) ; non persistant.
+- **`PersistentOutfitID`** : identifiant persistant pour les zombies, à utiliser à la
+  place de l'`onlineID`.
+- **Synchronisation (`syncPlayerStats`)** : fonction globale de l'API Lua pour
+  synchroniser des stats modifiées côté serveur (`CharacterStat` pour les
+  paramètres).
+- **Admin (`isAdmin()`, `IsoPlayer.getAccessLevel()`)** : vérification des droits
+  d'admin, respectivement côté client et côté serveur.
 - **Événement** : signal émis par le jeu (`Events.OnGameStart`, etc.) auquel on
   branche une fonction.
 - **Menu contextuel** : menu du clic droit (inventaire ou monde).

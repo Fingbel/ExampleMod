@@ -83,8 +83,9 @@ Events.OnGameStart.Add(onGameStart)
 ```
 
 Tous les fichiers `.lua` sous `media/lua/` sont chargés automatiquement : il n'y a
-pas de fichier à déclarer. La ligne `if isServer() then return end` empêche le code
-client de s'exécuter sur un serveur dédié (voir [Portées Lua](portees-lua.md)).
+pas de fichier à déclarer. Le dossier `client/` réserve déjà ce fichier au client et
+au solo ; la ligne `if isServer() then return end` en tête reste une sécurité
+recommandée (voir [Portées Lua](portees-lua.md)).
 
 ## Tester
 
