@@ -4,6 +4,8 @@ title: Options Sandbox
 
 # Options Sandbox
 
+*Étape 7 — Objectif : rendre une option du mod configurable par les joueurs.*
+
 Les options Sandbox sont les réglages que les joueurs choisissent à la création
 d'une partie (dans la catégorie de ton mod). Elles se déclarent dans
 `media/sandbox-options.txt` et se lisent dans le code via `SandboxVars`.
@@ -90,8 +92,3 @@ Et dans `Translate/FR/Sandbox.json` :
 - Pense au mode multijoueur : la valeur fait autorité côté serveur, mais le client
   doit pouvoir la lire pour adapter son affichage.
 - Ajoute toujours la traduction anglaise (`EN`).
-
-## La suite
-
-- [Traductions](traductions.html)
-- [Structure du mod](structure-du-mod.html)

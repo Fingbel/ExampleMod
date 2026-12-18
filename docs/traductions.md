@@ -4,6 +4,8 @@ title: Traductions
 
 # Traductions
 
+*Étape 6 — Objectif : afficher les textes du mod en anglais et en français avec des fichiers JSON.*
+
 Les traductions se trouvent dans :
 
 `media/lua/shared/Translate/<LANGUE>/`
@@ -112,8 +114,3 @@ lien avec `sandbox-options.txt`.
 | `Translate/FR/ContextMenu.json` | texte français de l'option de menu |
 | `Translate/EN/Sandbox.json` | option Sandbox en anglais |
 | `Translate/FR/Sandbox.json` | option Sandbox en français |
-
-## La suite
-
-- [Options Sandbox](options-sandbox.html)
-- [Menus contextuels](menus-contextuels.html)

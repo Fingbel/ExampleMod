@@ -4,6 +4,8 @@ title: Portées Lua
 
 # Portées Lua
 
+*Étape 3 — Objectif : savoir où placer son code selon qu'il tourne côté client, serveur ou les deux.*
+
 ## Le jeu charge tout automatiquement
 
 Tous les fichiers `.lua` placés sous `media/lua/` sont chargés au démarrage : il
@@ -112,8 +114,3 @@ require "TimedActions/ISBaseTimedAction"
 - Appeler `getPlayer()` au chargement du fichier : il n'y a pas encore de joueur.
   Attends `Events.OnGameStart` ou `Events.OnCreatePlayer`.
 - Créer des globales sans préfixe.
-
-## La suite
-
-- [Menus contextuels](menus-contextuels.html)
-- [Actions temporisées](actions-temporisees.html)

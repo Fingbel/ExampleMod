@@ -4,6 +4,8 @@ title: Publier
 
 # Publier
 
+*Étape 10 — Objectif : envoyer le mod sur le Steam Workshop et gérer ses mises à jour.*
+
 ## Avant de publier
 
 Vérifie ces quelques points :
@@ -62,7 +64,3 @@ version précédente.
   élément.
 - Documente les changements importants dans la description ou dans un fichier
   prévu à cet effet.
-
-## La suite
-
-- [Glossaire](glossaire.html)

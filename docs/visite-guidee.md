@@ -4,6 +4,8 @@ title: Visite guidée de FingExampleMod
 
 # Visite guidée de FingExampleMod
 
+*Étape 8 — Objectif : relire le code complet de FingExampleMod et voir comment les pièces s'assemblent.*
+
 Cette page parcourt le mod d'exemple fichier par fichier et montre comment les
 briques présentées dans le guide s'assemblent à l'exécution. Garde le dossier
 `Contents/mods/FingExampleMod/42/` ouvert à côté pour suivre.
@@ -207,8 +209,3 @@ Quelques exercices pour t'approprier le code :
 5. Ajoute une option Sandbox qui multiplie le nombre d'utilisations
    enregistrées.
 6. Ajoute une troisième langue dans `Translate/`.
-
-## La suite
-
-- [Environnement de développement](environnement-dev.html)
-- [Glossaire](glossaire.html)

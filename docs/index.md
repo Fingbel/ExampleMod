@@ -1,64 +1,49 @@
 ---
-title: Accueil
+title: Commencer le guide
 ---
 
-# Modding Project Zomboid
+# Guide de modding Project Zomboid
 
-Bienvenue ! Cette documentation accompagne **FingExampleMod**, un mod d'exemple très commenté pour
-**Project Zomboid (Build 42)**, et rassemble des notes pour apprendre à modder le
-jeu pas à pas.
+Bienvenue ! Ce guide t'apprend à créer un mod Project Zomboid (Build 42) pas à pas.
+Les pages sont conçues comme un parcours : lis-les dans l'ordre, puis utilise le
+lien **Suivant** en bas de page pour passer à l'étape suivante.
 
-Le code complet de l'exemple se trouve dans le projet, sous
-`Contents/mods/FingExampleMod/42/`.
+Tout au long du parcours, **FingExampleMod** sert de fil rouge. Son code se trouve
+dans `Contents/mods/FingExampleMod/42/` : ouvre-le à côté du guide et compare.
 
-## Le guide
+## Le parcours
 
-Tout au long du guide, **FingExampleMod** sert de fil rouge : chaque notion est
-illustrée par un extrait du mod, et la visite guidée reprend le code fichier par
-fichier.
+### 1. Démarrer
 
-| Page | Contenu |
-|---|---|
-| [Premiers pas](premiers-pas.html) | Ce qu'est un mod, comment le jeu le charge, premier mod. |
-| [Structure du mod](structure-du-mod.html) | Arborescence, `mod.info`, `workshop.txt`, dossiers de `media/`. |
-| [Portées Lua](portees-lua.html) | `shared/`, `client/`, `server/` et les gardes `isServer()` / `isClient()`. |
-| [Menus contextuels](menus-contextuels.html) | Ajouter des options au clic droit (inventaire et monde). |
-| [Actions temporisées](actions-temporisees.html) | Le schéma `ISBaseTimedAction` et la barre de progression. |
-| [Traductions](traductions.html) | `ContextMenu.json`, `Sandbox.json`, `getText()`, EN/FR. |
-| [Options Sandbox](options-sandbox.html) | `sandbox-options.txt`, `SandboxVars`, traduction. |
-| [Visite guidée de FingExampleMod](visite-guidee.html) | Le code de l'exemple fichier par fichier et son exécution. |
-| [Environnement de dev](environnement-dev.html) | VS Code, Umbrella, EmmyLua et `.emmyrc.json`. |
-| [Publier](publier.html) | Envoyer le mod sur le Workshop et gérer les versions. |
-| [Glossaire](glossaire.html) | Les termes techniques du modding. |
+- **Étape 1** — [Premiers pas](premiers-pas.html) : créer un mod minimal et le voir chargé par le jeu.
+- **Étape 2** — [Structure du mod](structure-du-mod.html) : comprendre le rôle de chaque fichier et dossier.
 
-## Parcours conseillé
+### 2. Construire le mod
 
-1. [Premiers pas](premiers-pas.html) et [Structure du mod](structure-du-mod.html)
-   pour créer un mod minimal.
-2. [Portées Lua](portees-lua.html) pour savoir où placer ton code.
-3. [Menus contextuels](menus-contextuels.html) puis
-   [Actions temporisées](actions-temporisees.html) pour ajouter une interaction.
-4. [Traductions](traductions.html) et [Options Sandbox](options-sandbox.html) pour
-   rendre le mod agréable à utiliser.
-5. [Visite guidée de FingExampleMod](visite-guidee.html) pour assembler le tout.
-6. [Environnement de développement](environnement-dev.html) pour coder avec
-   l'autocomplétion, puis [Publier](publier.html).
+- **Étape 3** — [Portées Lua](portees-lua.html) : savoir où placer son code (client, serveur ou shared).
+- **Étape 4** — [Menus contextuels](menus-contextuels.html) : ajouter une option au clic droit.
+- **Étape 5** — [Actions temporisées](actions-temporisees.html) : lancer une action avec barre de progression.
+- **Étape 6** — [Traductions](traductions.html) : afficher les textes en anglais et en français.
+- **Étape 7** — [Options Sandbox](options-sandbox.html) : rendre le mod configurable par les joueurs.
 
-## Ce que fait FingExampleMod
+### 3. Lire l'exemple complet
 
-Une fois le mod activé, fais un clic droit sur un **marteau** (Hammer) dans ton
-inventaire :
+- **Étape 8** — [Visite guidée de FingExampleMod](visite-guidee.html) : parcourir le code de l'exemple fichier par fichier.
 
-- `FingExampleMod: Do Example Action (0)` apparaît dans le menu ;
-- un clic lance une barre de progression d'environ 3 secondes (une *TimedAction*) ;
-- quand la barre est pleine, le libellé passe à `(1)` et le personnage dit
-  « FingExampleMod : action terminée ! » ;
-- `console.txt` reçoit des lignes `[FingExampleMod]` qui confirment l'exécution.
+### 4. Outils et publication
 
-Aucune autre partie du jeu n'est modifiée : le mod peut être activé sur n'importe
-quelle sauvegarde sans risque.
+- **Étape 9** — [Environnement de développement](environnement-dev.html) : installer VS Code, Umbrella et EmmyLua.
+- **Étape 10** — [Publier](publier.html) : envoyer le mod sur le Steam Workshop.
 
-## Avertissement
+Besoin d'un terme ? Le [glossaire](glossaire.html) rassemble le vocabulaire du
+modding.
 
-Ce guide est écrit pour le **Build 42** de Project Zomboid. Le Build 41 utilise une
-arborescence différente (voir [Structure du mod](structure-du-mod.html)).
+## Commencer
+
+[**Étape 1 : Premiers pas →**](premiers-pas.html)
+
+## Ce que tu sauras faire
+
+À la fin du parcours, tu auras un mod fonctionnel avec un menu contextuel, une
+action temporisée, des textes traduits et une option Sandbox, et tu sauras le
+tester puis le publier.

@@ -4,6 +4,8 @@ title: Environnement de développement
 
 # Environnement de développement
 
+*Étape 9 — Objectif : installer VS Code, Umbrella et EmmyLua pour coder avec autocomplétion.*
+
 Cette page explique pas à pas comment installer et configurer les outils pour
 écrire du code de mod dans de bonnes conditions : VS Code, l'extension EmmyLua et
 la bibliothèque Umbrella. Rien de tout cela n'est nécessaire pour que le mod
@@ -227,8 +229,3 @@ FingExampleMod.ID = "FingExampleMod"
 
 Tu peux aussi écrire `---@diagnostic disable-next-line: undefined-field` quand tu
 sais qu'un champ existe mais qu'il n'est pas encore décrit dans Umbrella.
-
-## La suite
-
-- [Publier](publier.html)
-- [Glossaire](glossaire.html)

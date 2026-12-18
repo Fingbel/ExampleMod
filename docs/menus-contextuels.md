@@ -4,6 +4,8 @@ title: Menus contextuels
 
 # Menus contextuels
 
+*Étape 4 — Objectif : ajouter une option au clic droit sur un objet de l'inventaire.*
+
 Un menu contextuel est le menu qui apparaît au clic droit. On peut y ajouter des
 options sur un objet de l'inventaire (`Events.OnFillInventoryObjectContextMenu`) ou
 sur un objet du monde (`Events.OnFillWorldObjectContextMenu`).
@@ -104,9 +106,3 @@ Events.OnFillWorldObjectContextMenu.Add(onFillWorldObjectContextMenu)
 
 Dans un vrai mod, tu vérifieras plutôt le type d'objet (`IsoStove`, `IsoVehicle`,
 etc.) ou son nom avant d'ajouter l'option, pour qu'elle n'apparaisse pas partout.
-
-## La suite
-
-- [Actions temporisées](actions-temporisees.html) : lancer une action depuis une
-  option de menu.
-- [Traductions](traductions.html) : traduire le texte de l'option avec `getText()`.

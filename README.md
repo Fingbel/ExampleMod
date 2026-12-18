@@ -1,12 +1,11 @@
 # FingExampleMod
 
-Un petit mod Project Zomboid (Build 42), très commenté, conçu pour être lu et
-réutilisé. Copie-le, renomme-le et adapte-le pour créer ton propre mod.
+Un mod d'exemple pour Project Zomboid (Build 42), très commenté, conçu pour être
+lu, copié et adapté. Il sert de fil rouge au guide de modding fourni dans `docs/`.
 
 ## Ce que fait le mod
 
-Une fois le mod activé, fais un clic droit sur un **marteau** (Hammer) dans ton
-inventaire :
+Une fois activé, fais un clic droit sur un **marteau** (Hammer) dans ton inventaire :
 
 - `FingExampleMod: Do Example Action (0)` ;
 - un clic lance une barre de progression d'environ 3 secondes (une *TimedAction*) ;
@@ -14,48 +13,41 @@ inventaire :
   « FingExampleMod : action terminée ! » ;
 - `console.txt` reçoit des lignes `[FingExampleMod]`.
 
-Aucune autre partie du jeu n'est modifiée : le mod peut être activé sur n'importe
-quelle sauvegarde sans risque.
+Aucune autre partie du jeu n'est modifiée : le mod est sans risque sur n'importe
+quelle sauvegarde.
+
+## Essayer
+
+1. Dans Project Zomboid : **Mods** → active **FingExampleMod** → démarre une partie.
+2. Prends un marteau dans ton inventaire (ou adapte `FingExampleMod.TARGET_ITEM`
+   dans `Contents/mods/FingExampleMod/42/media/lua/shared/FingExampleMod_Shared.lua`).
+3. Clic droit sur le marteau, puis sur l'option du mod.
+4. En cas de souci, consulte `%USERPROFILE%\Zomboid\console.txt`.
 
 ## Documentation
 
-La documentation complète se trouve dans le dossier `docs/` :
+Le guide complet (du premier mod jusqu'à la publication) se trouve dans `docs/` :
 
-- [Accueil](docs/index.md)
-- [Premiers pas](docs/premiers-pas.md)
-- [Structure du mod](docs/structure-du-mod.md)
-- [Portées Lua](docs/portees-lua.md)
-- [Menus contextuels](docs/menus-contextuels.md)
-- [Actions temporisées](docs/actions-temporisees.md)
-- [Traductions](docs/traductions.md)
-- [Options Sandbox](docs/options-sandbox.md)
-- [Visite guidée de FingExampleMod](docs/visite-guidee.md)
-- [Environnement de développement (VS Code, Umbrella, EmmyLua)](docs/environnement-dev.md)
-- [Publier](docs/publier.md)
-- [Glossaire](docs/glossaire.md)
+**→ [Commencer le guide](docs/index.md)**
 
-## Démarrage rapide
+Le mod d'exemple est utilisé tout au long du parcours ; la dernière étape guidée
+parcourt son code fichier par fichier.
+
+## Structure
 
 ```text
-FingExampleMod/                          <- copie de travail locale (%USERPROFILE%\Zomboid\Workshop\FingExampleMod)
-  workshop.txt                       <- fiche de publication Workshop
-  preview.png                        <- vignette Steam Workshop
-  docs/                              <- documentation
+FingExampleMod/
+  workshop.txt                 <- fiche de publication Workshop
+  preview.png                  <- vignette Steam Workshop
+  docs/                        <- guide de modding
   Contents/
-    mods/FingExampleMod/42/              <- le mod
+    mods/FingExampleMod/42/    <- le mod
       mod.info
       media/
-        lua/shared/                  <- Lua chargé côté client ET serveur
-        lua/client/                  <- Lua chargé côté joueur
-        lua/client/TimedActions/     <- actions temporisées
-        lua/server/                  <- Lua chargé côté serveur
-        ui/                          <- images d'interface
+        sandbox-options.txt
+        lua/shared/            <- code partagé client/serveur
+        lua/client/            <- code joueur (menu, action temporisée)
+        lua/server/            <- code serveur
+        lua/shared/Translate/  <- traductions JSON (EN, FR)
+        ui/                    <- icône du menu
 ```
-
-- **Tester :** le jeu lit directement la copie de travail ; active **FingExampleMod**
-  dans le menu Mods et démarre une partie. Les logs sont dans
-  `%USERPROFILE%\Zomboid\console.txt`.
-- **Personnaliser :** renomme le dossier de travail, `Contents/mods/FingExampleMod`,
-  `id` et `name` dans `mod.info`, puis adapte `FingExampleMod.TARGET_ITEM` dans
-  `FingExampleMod_Shared.lua`.
-- **Publier :** voir [docs/publier.md](docs/publier.md).

@@ -4,6 +4,8 @@ title: Premiers pas
 
 # Premiers pas
 
+*Étape 1 — Objectif : créer un mod minimal et vérifier que le jeu le charge.*
+
 ## Qu'est-ce qu'un mod ?
 
 Un mod est un dossier que Project Zomboid charge en plus du jeu de base. Il peut
@@ -101,9 +103,3 @@ client de s'exécuter sur un serveur dédié (voir [Portées Lua](portees-lua.ht
 | `media/` | à la racine du mod | dans `42/` |
 
 Ce guide et FingExampleMod ciblent le **Build 42**.
-
-## La suite
-
-- [Structure du mod](structure-du-mod.html) : le rôle de chaque fichier et dossier.
-- [Portées Lua](portees-lua.html) : où mettre ton code et pourquoi.
-- [Menus contextuels](menus-contextuels.html) : ajouter une option au clic droit.

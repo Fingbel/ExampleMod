@@ -4,6 +4,8 @@ title: Structure du mod
 
 # Structure du mod
 
+*Étape 2 — Objectif : comprendre le rôle de chaque fichier et dossier du mod.*
+
 ## Arborescence de FingExampleMod
 
 ```text
@@ -120,9 +122,3 @@ Les deux sont des fichiers PNG à remplacer par les tiens.
 Dans les mods Build 42, on rencontre parfois aussi un dossier `common/` à côté de
 `42/`, destiné aux fichiers communs à plusieurs versions du jeu. FingExampleMod n'en a
 pas besoin et n'utilise que `42/`.
-
-## La suite
-
-- [Portées Lua](portees-lua.html)
-- [Traductions](traductions.html)
-- [Options Sandbox](options-sandbox.html)

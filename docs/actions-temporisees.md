@@ -4,6 +4,8 @@ title: Actions temporisées
 
 # Actions temporisées
 
+*Étape 5 — Objectif : lancer une action avec barre de progression et gérer son annulation.*
+
 Une *TimedAction* fournit la barre de progression et le comportement « s'annule si
 le joueur bouge ou change d'action » sans avoir à le coder. Dans Project Zomboid,
 presque chaque interaction du type « maintenir pour faire quelque chose » est une
@@ -121,10 +123,3 @@ end)
 ```
 
 Voir [Menus contextuels](menus-contextuels.html) pour le contexte complet.
-
-## La suite
-
-- [Traductions](traductions.html)
-- [Visite guidée de FingExampleMod](visite-guidee.html)
-- [Environnement de dev](environnement-dev.html) : les annotations `---@` et
-  l'autocomplétion sur `ISBaseTimedAction`.
