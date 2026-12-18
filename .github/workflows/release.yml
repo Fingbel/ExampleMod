@@ -1,0 +1,55 @@
+name: Publier une version du mod
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Définir le tag et la version
+        id: meta
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            MODVERSION="$(sed -n 's/^modversion=//p' Contents/mods/FingExampleMod/42/mod.info | tr -d '\r' | xargs)"
+            if [ -z "$MODVERSION" ]; then
+              echo "modversion introuvable dans mod.info" >&2
+              exit 1
+            fi
+            TAG="v${MODVERSION}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          VERSION="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Construire l'archive du mod
+        run: |
+          git archive --format=zip --prefix="FingExampleMod/" \
+            -o "FingExampleMod-${{ steps.meta.outputs.version }}.zip" \
+            HEAD Contents workshop.txt preview.png
+
+      - name: Créer ou mettre à jour la release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          VERSION="${{ steps.meta.outputs.version }}"
+          ZIP="FingExampleMod-${VERSION}.zip"
+          NOTES="Archive du mod seul (sans la documentation). Décompresse le dossier FingExampleMod dans %USERPROFILE%\\Zomboid\\Workshop puis active le mod dans Project Zomboid."
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" \
+              --title "FingExampleMod ${VERSION}" \
+              --notes "$NOTES"
+          fi
+          gh release upload "$TAG" "$ZIP" --clobber
+          gh release edit "$TAG" --title "FingExampleMod ${VERSION}" --notes "$NOTES"

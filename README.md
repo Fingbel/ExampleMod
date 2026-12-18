@@ -24,6 +24,10 @@ quelle sauvegarde.
 3. Clic droit sur le marteau, puis sur l'option du mod.
 4. En cas de souci, consulte `%USERPROFILE%\Zomboid\console.txt`.
 
+## Télécharger le mod seul
+
+Les versions prêtes à l'emploi sont publiées dans les [Releases](https://github.com/Fingbel/ExampleMod/releases) : l'archive contient le dossier `FingExampleMod` (le mod, `workshop.txt` et `preview.png`), sans la documentation. Décompresse-le dans `%USERPROFILE%\Zomboid\Workshop` puis active le mod dans le jeu.
+
 ## Documentation
 
 Le guide complet (du premier mod jusqu'à la publication) se trouve dans `docs/` :
