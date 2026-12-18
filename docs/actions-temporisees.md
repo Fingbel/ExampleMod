@@ -122,4 +122,4 @@ context:addOption("Exemple : agir", item, function()
 end)
 ```
 
-Voir [Menus contextuels](menus-contextuels.html) pour le contexte complet.
+Voir [Menus contextuels](menus-contextuels.md) pour le contexte complet.

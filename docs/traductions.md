@@ -91,7 +91,7 @@ Les clés commencent en général par le préfixe attendu par le jeu (`IGUI_`, `
 }
 ```
 
-Voir [Options Sandbox](options-sandbox.html) pour le détail des clés et de leur
+Voir [Options Sandbox](options-sandbox.md) pour le détail des clés et de leur
 lien avec `sandbox-options.txt`.
 
 ## Bonnes pratiques

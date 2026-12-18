@@ -19,7 +19,7 @@ Vérifie ces quelques points :
 
 ## `workshop.txt`
 
-Rappel des champs (voir [Structure du mod](structure-du-mod.html) pour le détail) :
+Rappel des champs (voir [Structure du mod](structure-du-mod.md) pour le détail) :
 
 ```text
 version=1

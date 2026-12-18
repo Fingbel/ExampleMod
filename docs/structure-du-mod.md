@@ -86,7 +86,7 @@ tags=Build 42
 visibility=public
 ```
 
-Voir [Publier](publier.html) pour le cycle de publication.
+Voir [Publier](publier.md) pour le cycle de publication.
 
 ## Le dossier `media/`
 
@@ -102,7 +102,7 @@ Voir [Publier](publier.html) pour le cycle de publication.
 | `sandbox-options.txt` | Déclaration des options Sandbox. |
 
 Tout fichier `.lua` placé sous `lua/` est chargé automatiquement ; il n'y a pas de
-liste à tenir. Voir [Portées Lua](portees-lua.html) pour savoir où placer ton code.
+liste à tenir. Voir [Portées Lua](portees-lua.md) pour savoir où placer ton code.
 
 ## Images
 

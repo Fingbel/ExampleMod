@@ -67,7 +67,7 @@ Quelques événements courants :
 | `Events.OnKeyPressed` | touche pressée |
 
 La liste complète est décrite dans Umbrella, que ton éditeur peut afficher (voir
-[Environnement de dev](environnement-dev.html)).
+[Environnement de dev](environnement-dev.md)).
 
 ## Éviter de polluer les globales
 

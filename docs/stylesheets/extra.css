@@ -1,0 +1,193 @@
+/* ------------------------------------------------------------------
+   Identité visuelle : papier, encre et rouille
+   ------------------------------------------------------------------ */
+:root,
+[data-md-color-primary][data-md-color-accent] {
+  --prose-font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --md-primary-fg-color: #4a3728;
+  --md-primary-fg-color--light: #6b5240;
+  --md-primary-fg-color--dark: #2c2019;
+  --md-accent-fg-color: #b4552d;
+  --md-accent-fg-color--transparent: #b4552d1a;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #fbf8f2;
+  --md-code-bg-color: #f1e9dc;
+  --md-typeset-a-color: #a4491f;
+}
+
+[data-md-color-scheme="slate"],
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-primary-fg-color: #1a1714;
+  --md-primary-fg-color--light: #2a241f;
+  --md-primary-fg-color--dark: #100e0c;
+  --md-accent-fg-color: #d97742;
+  --md-accent-fg-color--transparent: #d977421a;
+  --md-default-bg-color: #15120f;
+  --md-default-bg-color--light: #1b1714;
+  --md-default-bg-color--lighter: #211c17;
+  --md-default-bg-color--lightest: #272119;
+  --md-code-bg-color: #1e1a15;
+  --md-typeset-a-color: #e08a55;
+}
+
+/* Confort de lecture : colonne plus étroite, texte plus aéré, prose justifiée */
+
+.md-grid {
+  max-width: 72rem;
+}
+
+.md-typeset {
+  font-size: 0.84rem;
+  line-height: 1.78;
+}
+
+/* La prose est composée en serif : c'est un texte long, pas une interface.
+   L'interface (nav, onglets, recherche) reste en sans-serif. */
+.md-typeset p,
+.md-typeset li,
+.md-typeset blockquote,
+.md-typeset td {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+}
+
+.md-typeset p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Les encadrés ressortent comme des notes de marge */
+.md-typeset blockquote {
+  border-left: 3px solid var(--md-accent-fg-color);
+  background: var(--md-code-bg-color);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 4px 4px 0;
+  font-style: normal;
+}
+
+.md-typeset blockquote p {
+  text-align: left;
+}
+
+/* Titres : composés comme un livre, soulignés d'un filet de rouille */
+.md-typeset h1 {
+  font-family: var(--prose-font);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.6rem;
+}
+
+.md-typeset h1::after {
+  content: "";
+  display: block;
+  width: 3.4rem;
+  height: 3px;
+  margin-top: 0.7rem;
+  border-radius: 2px;
+  background: var(--md-accent-fg-color);
+}
+
+.md-typeset h2 {
+  font-family: var(--prose-font);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 2.4em;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset h3 {
+  font-family: var(--prose-font);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* Sur mobile, la justification fatigue : on repasse en fer à gauche */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset p {
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+  }
+}
+
+/* Page d'accueil : bandeau et cartes sur toute la largeur */
+.hero {
+  margin: 0 0 2rem;
+  padding: 3rem 2.6rem 2.6rem;
+  border-radius: 6px;
+  background: linear-gradient(160deg, var(--md-primary-fg-color) 0%, var(--md-primary-fg-color--dark) 100%);
+}
+
+.hero h1 {
+  margin: 0 0 0.4rem;
+  color: #fbf8f2;
+  font-size: 2.9rem;
+}
+
+.hero p,
+.hero .md-typeset p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e6dbc9;
+  text-align: left;
+}
+
+.home-cards .grid.cards > ul > li {
+  padding: 1.1rem 1.3rem;
+}
+
+.home-cards .card-eyebrow {
+  margin-bottom: 0.2rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-accent-fg-color);
+}
+
+/* Le texte d'introduction garde une mesure lisible même quand la page est large */
+.home-intro {
+  max-width: 44rem;
+  margin-top: 2.4rem;
+}
+
+/* Cartes : la bordure s'allume au survol */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid.cards > ol > li {
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > ol > li:hover {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 0 0 1px var(--md-accent-fg-color) inset;
+}
+
+/* Toute la carte est cliquable : le lien s'étend sur la surface de la carte */
+.home-cards .grid.cards > ul > li {
+  position: relative;
+}
+
+.home-cards .grid.cards > ul > li > p > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.2rem;
+}
+
+.home-cards .grid.cards > ul > li:hover strong {
+  color: var(--md-accent-fg-color);
+}
+
+@media print {
+  .md-typeset {
+    font-size: 11pt;
+  }
+}

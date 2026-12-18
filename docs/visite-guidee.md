@@ -39,7 +39,7 @@ url=
 - `poster` pointe vers l'image de la liste des mods.
 - `versionMin` indique la version minimale du jeu.
 
-Voir [Structure du mod](structure-du-mod.html) pour tous les champs.
+Voir [Structure du mod](structure-du-mod.md) pour tous les champs.
 
 ## `media/lua/shared/FingExampleMod_Shared.lua`
 
@@ -65,7 +65,7 @@ end
 
 Tout le reste du mod lit ces valeurs : changer `TARGET_ITEM` ou `ACTION_TIME` ici
 suffit à modifier le comportement de l'exemple. `isEnabled()` lit l'option Sandbox
-(voir [Options Sandbox](options-sandbox.html)).
+(voir [Options Sandbox](options-sandbox.md)).
 
 ## `media/lua/client/FingExampleMod_Client.lua`
 
@@ -95,7 +95,7 @@ if tex then
 end
 ```
 
-- `getText(...)` récupère le libellé traduit (voir [Traductions](traductions.html)).
+- `getText(...)` récupère le libellé traduit (voir [Traductions](traductions.md)).
 - `item:getModData()` stocke le compteur d'utilisations avec l'objet.
 - `context:addOption(...)` crée l'entrée du menu.
 - `ISTimedActionQueue.add(...)` lance l'action temporisée.
@@ -103,7 +103,7 @@ end
 Le fichier contient aussi un dédoublonnage par `item:getID()` et un
 `Events.OnGameStart` qui écrit dans `console.txt`.
 
-Voir [Menus contextuels](menus-contextuels.html) pour l'événement complet.
+Voir [Menus contextuels](menus-contextuels.md) pour l'événement complet.
 
 ## `media/lua/client/TimedActions/ISFingExampleModAction.lua`
 
@@ -141,7 +141,7 @@ end
 
 `isValid()` annule l'action si l'objet n'est plus dans l'inventaire.
 
-Voir [Actions temporisées](actions-temporisees.html) pour le fichier complet.
+Voir [Actions temporisées](actions-temporisees.md) pour le fichier complet.
 
 ## `media/lua/server/FingExampleMod_Server.lua`
 
@@ -203,7 +203,7 @@ Quelques exercices pour t'approprier le code :
    `Base.Screwdriver`).
 2. Change `FingExampleMod.ACTION_TIME` pour raccourcir ou allonger la barre.
 3. Ajoute dans `perform()` un son ou une animation (voir
-   [Actions temporisées](actions-temporisees.html)).
+   [Actions temporisées](actions-temporisees.md)).
 4. Ajoute une deuxième option dans le menu, par exemple pour afficher le compteur
    dans `console.txt`.
 5. Ajoute une option Sandbox qui multiplie le nombre d'utilisations

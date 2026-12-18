@@ -1,0 +1,64 @@
+{% extends "main.html" %}
+
+{#
+  Page d'accueil : le bandeau et les cartes de destination sont de la navigation,
+  pas du contenu. Ils vivent donc ici, dans le gabarit, et non dans docs/index.md.
+  Les cibles sont déclarées une fois, en haut.
+#}
+
+{% set destinations = [
+  {
+    "sur_titre": "Démarrer",
+    "titre": "Créer ton premier mod",
+    "resume": "Comprendre comment le jeu charge un mod, créer un dossier minimal et vérifier qu'il apparaît dans la liste des mods.",
+    "lien": "premiers-pas/",
+    "action": "Premiers pas"
+  },
+  {
+    "sur_titre": "Construire le mod",
+    "titre": "Menus, actions, traductions, Sandbox",
+    "resume": "Ajouter une option au clic droit, lancer une action temporisée, traduire les textes et rendre le mod configurable.",
+    "lien": "portees-lua/",
+    "action": "Portées Lua"
+  },
+  {
+    "sur_titre": "Le mod d'exemple",
+    "titre": "Lire FingExampleMod",
+    "resume": "Parcourir le code complet de l'exemple fichier par fichier et voir comment les briques s'assemblent.",
+    "lien": "visite-guidee/",
+    "action": "Visite guidée"
+  },
+  {
+    "sur_titre": "Outils et publication",
+    "titre": "Coder et partager",
+    "resume": "Configurer VS Code, Umbrella et EmmyLua, puis publier le mod sur le Steam Workshop et gérer ses mises à jour.",
+    "lien": "environnement-dev/",
+    "action": "Environnement de développement"
+  }
+] %}
+
+{% block content %}
+<div class="home">
+  <div class="hero">
+    <h1>{{ config.extra.get('hero_title') or config.site_name }}</h1>
+    <p>{{ config.site_description }}</p>
+  </div>
+
+  <div class="md-typeset home-cards">
+    <div class="grid cards">
+      <ul>
+        {% for d in destinations %}
+        <li>
+          <p class="card-eyebrow">{{ d.sur_titre }}</p>
+          <p><strong>{{ d.titre }}</strong></p>
+          <p>{{ d.resume }}</p>
+          <p><a href="{{ d.lien | url }}">{{ d.action }} →</a></p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="md-typeset home-intro">{{ page.content }}</div>
+</div>
+{% endblock %}

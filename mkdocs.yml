@@ -1,0 +1,72 @@
+site_name: Modding Project Zomboid
+site_description: Guide pas à pas pour créer un mod Project Zomboid (Build 42), avec FingExampleMod comme fil rouge.
+site_url: https://fingbel.github.io/ExampleMod/
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+theme:
+  name: material
+  language: fr
+  custom_dir: overrides
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Passer en mode sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Passer en mode clair
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  generator: false
+  hero_title: Modder Project Zomboid
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+      toc_depth: 2
+
+plugins:
+  - search:
+      lang: fr
+
+nav:
+  - Accueil: index.md
+  - Démarrer:
+      - Premiers pas: premiers-pas.md
+      - Structure du mod: structure-du-mod.md
+  - Construire le mod:
+      - Portées Lua: portees-lua.md
+      - Menus contextuels: menus-contextuels.md
+      - Actions temporisées: actions-temporisees.md
+      - Traductions: traductions.md
+      - Options Sandbox: options-sandbox.md
+  - Le mod d'exemple:
+      - Visite guidée de FingExampleMod: visite-guidee.md
+  - Outils et publication:
+      - Environnement de développement: environnement-dev.md
+      - Publier: publier.md
+  - Glossaire: glossaire.md

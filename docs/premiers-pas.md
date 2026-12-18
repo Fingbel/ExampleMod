@@ -66,7 +66,7 @@ url=
 - `name` est le nom affiché dans la liste des mods.
 - `poster` est relatif au dossier du mod (`42/`).
 
-Voir [Structure du mod](structure-du-mod.html) pour le détail des champs.
+Voir [Structure du mod](structure-du-mod.md) pour le détail des champs.
 
 ## Un premier fichier Lua
 
@@ -84,7 +84,7 @@ Events.OnGameStart.Add(onGameStart)
 
 Tous les fichiers `.lua` sous `media/lua/` sont chargés automatiquement : il n'y a
 pas de fichier à déclarer. La ligne `if isServer() then return end` empêche le code
-client de s'exécuter sur un serveur dédié (voir [Portées Lua](portees-lua.html)).
+client de s'exécuter sur un serveur dédié (voir [Portées Lua](portees-lua.md)).
 
 ## Tester
 

@@ -1,0 +1,22 @@
+# Systeme
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editeurs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Environnements Python et sorties de build
+.venv/
+.venv-*/
+site/
+site-*/
+_build/
+.cache/
+
+# Divers
+*.tmp
+*.bak
